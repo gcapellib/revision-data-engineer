@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796315456">
-<link rel="stylesheet" href="assets/photos.css?v=1796315456">
-<link rel="stylesheet" href="assets/revision.css?v=1796315456">
+<link rel="stylesheet" href="assets/base.css?v=1796317250">
+<link rel="stylesheet" href="assets/photos.css?v=1796317250">
+<link rel="stylesheet" href="assets/revision.css?v=1796317250">
 </head>
 <body data-page="course" data-course="securite" data-title="Sécurité : authentification">
 <div id="app" data-theme="papier">
@@ -157,7 +157,7 @@ ph.verify(hash_, "mauvais")                        <span class="c"># lève Verif
 <div class="pqrow"><span class="pq how">③ Comment</span> <span class="pq ex">④ Exemple</span></div>
 <h2>Le jeton JWT : structure, contrôles, erreurs</h2>
 <div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">Structure</span><p>Un <b>JWT</b> (JSON Web Token) a trois parties encodées en <b>base64url</b>, séparées par des points : <b>en-tête</b> (<code>alg</code>, <code>typ</code>), <b>charge utile</b> (claims : <code>sub</code>, <code>iss</code>, <code>aud</code>, <code>exp</code>…), <b>signature</b>. Il est <b>signé</b>, <b>pas chiffré</b> : tout le monde peut <b>lire</b> la charge utile.</p></div><div class="code"><div class="codeh"><span>texte</span><button class="cpy" type="button">Copier</button></div><pre><code>eyJhbGciOiJSUzI1NiJ9 . eyJzdWIiOiI0MiIsImlzcyI6Imh0dHBzOi8vaWQuex...
-  en-tête {alg:RS256}     charge {sub:"42", iss:"https:<span class="c">//id.exemple", aud:"api", exp:1735689600}</span>
+  en-tête {alg:RS256}     charge {sub:"42", iss:"https://id.exemple", aud:"api", exp:1735689600}
                             . &lt;signature&gt;</code></pre></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p><b>Stateless</b> : aucun état côté serveur, donc facile à répartir ; mais <b>difficile à révoquer</b> avant son expiration.</p></div></div></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Contrôler un jeton reçu</span><ul><li><b>Vérifier la signature</b> avec la bonne clé et l'<b>algorithme attendu</b> (jamais celui indiqué par l'en-tête).</li><li>Vérifier <b><code>iss</code></b> (émetteur), <b><code>aud</code></b> (destinataire), <b><code>exp</code></b> (expiration), <b><code>nbf</code></b>.</li><li>Rejeter <code>alg: none</code> ; ne pas confondre <b>HS256</b> (secret partagé) et <b>RS256</b> (clé publique/privée).</li><li><b>Durée courte</b> (minutes) + <b>refresh token</b> à rotation.</li></ul></div><div class="card"><span class="lab">Stockage côté navigateur</span><p>Un jeton dans <b><code>localStorage</code></b> est lisible par n'importe quel script injecté (XSS) ; un <b>cookie HttpOnly + Secure + SameSite</b> est préférable pour l'application web.</p></div></div></div>
 </section>
 <section class="slide" data-ch="02" data-v="c">
@@ -294,9 +294,9 @@ steps:
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796315456"></script>
-<script src="data/securite-quiz.js?v=1796315456"></script>
-<script src="data/securite-glossary.js?v=1796315456"></script>
-<script src="assets/engine.js?v=1796315456"></script>
+<script src="assets/icons.js?v=1796317250"></script>
+<script src="data/securite-quiz.js?v=1796317250"></script>
+<script src="data/securite-glossary.js?v=1796317250"></script>
+<script src="assets/engine.js?v=1796317250"></script>
 </body>
 </html>

@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796315456">
-<link rel="stylesheet" href="assets/photos.css?v=1796315456">
-<link rel="stylesheet" href="assets/revision.css?v=1796315456">
+<link rel="stylesheet" href="assets/base.css?v=1796317250">
+<link rel="stylesheet" href="assets/photos.css?v=1796317250">
+<link rel="stylesheet" href="assets/revision.css?v=1796317250">
 </head>
 <body data-page="course" data-course="devops" data-title="DevOps &amp; déploiement">
 <div id="app" data-theme="papier">
@@ -85,7 +85,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
-      - run: pytest                <span class="c"># le push échoue si un test échoue</span>
+      - run: pytest                <span class="c"># un test échoue → le pipeline échoue (le push, lui, est déjà fait)</span>
 <span class="c"># résultat : pastille verte ou rouge sur chaque commit</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Le pipeline est un <b>fichier versionné</b> avec le code. Chaque <code>push</code> déclenche <b>build et tests</b> : l'erreur est vue en minutes, pas en production. C'est l'<b>intégration continue</b> (CI).</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Automatiser la chaîne de livraison.</li><li>Déployer et surveiller une application.</li></ul></div></div></div><div class="kicker">Ensuite, le plan du cours</div>
 <div class="flow"><div class="step"><b>01</b><small>culture, CALMS</small></div><div class="step"><b>02</b><small>CI/CD, IaC</small></div><div class="step"><b>03</b><small>Lean, DORA</small></div><div class="step"><b>04</b><small>DevSecOps, Agile, data</small></div></div>
 </section>
@@ -300,9 +300,9 @@ Efficacité du flux = 2 / 15 ≈ 13 %</code></pre></div><div class="card"><span 
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796315456"></script>
-<script src="data/devops-quiz.js?v=1796315456"></script>
-<script src="data/devops-glossary.js?v=1796315456"></script>
-<script src="assets/engine.js?v=1796315456"></script>
+<script src="assets/icons.js?v=1796317250"></script>
+<script src="data/devops-quiz.js?v=1796317250"></script>
+<script src="data/devops-glossary.js?v=1796317250"></script>
+<script src="assets/engine.js?v=1796317250"></script>
 </body>
 </html>

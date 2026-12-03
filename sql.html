@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796315456">
-<link rel="stylesheet" href="assets/photos.css?v=1796315456">
-<link rel="stylesheet" href="assets/revision.css?v=1796315456">
+<link rel="stylesheet" href="assets/base.css?v=1796317250">
+<link rel="stylesheet" href="assets/photos.css?v=1796317250">
+<link rel="stylesheet" href="assets/revision.css?v=1796317250">
 </head>
 <body data-page="course" data-course="sql" data-title="SQL, des bases à l&#x27;IA">
 <div id="app" data-theme="papier">
@@ -481,7 +481,7 @@ moyenne <span class="kw">AS</span> (<span class="kw">SELECT AVG</span>(ca) <span
       <tr><td><code>SET NULL</code></td><td>la clé des enfants passe à NULL (colonne <b>nullable</b> obligatoire)</td><td>garder les commandes d'un client anonymisé</td></tr>
       <tr><td><code>SET DEFAULT</code></td><td>la clé prend sa valeur par défaut (refusé par MySQL InnoDB)</td><td>réaffecter à un client générique</td></tr>
     </tbody></table>
-    <div class="note legal"><i><svg class="ico" aria-hidden="true"><use href="#ti-hand-stop"/></svg></i><div><p><b>Une cascade est atomique mais silencieuse.</b> Un seul <code>DELETE FROM clients</code> peut vider trois tables (clients → commandes → lignes), sans dire combien de lignes filles ont disparu. Réflexe : <code>BEGIN</code>, supprimer, <b>compter</b> les tables filles, puis <code>COMMIT</code> si c'est conforme, <code>ROLLBACK</code> sinon. Sous <b>SQLite</b>, les clés étrangères sont ignorées sans <code>PRAGMA foreign_keys = ON;</code> à chaque connexion.</p></div></div>
+    <div class="note legal"><i><svg class="ico" aria-hidden="true"><use href="#ti-hand-stop"/></svg></i><div><p><b>Une cascade est atomique mais silencieuse.</b> Un seul <code>DELETE FROM client</code> peut vider trois tables (client → commande → ligne_commande), sans dire combien de lignes filles ont disparu. Réflexe : <code>BEGIN</code>, supprimer, <b>compter</b> les tables filles, puis <code>COMMIT</code> si c'est conforme, <code>ROLLBACK</code> sinon. Sous <b>SQLite</b>, les clés étrangères sont ignorées sans <code>PRAGMA foreign_keys = ON;</code> à chaque connexion.</p></div></div>
   </div>
   <div style="display:grid;gap:1.1vh">
     <div class="code"><div class="codeh"><span>SQL · déclarer les actions</span><button class="cpy" type="button">Copier</button></div><pre><code><span class="kw">CREATE TABLE</span> lignes_commande (
@@ -711,9 +711,9 @@ moyenne <span class="kw">AS</span> (<span class="kw">SELECT AVG</span>(ca) <span
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796315456"></script>
-<script src="data/sql-quiz.js?v=1796315456"></script>
-<script src="data/sql-glossary.js?v=1796315456"></script>
-<script src="assets/engine.js?v=1796315456"></script>
+<script src="assets/icons.js?v=1796317250"></script>
+<script src="data/sql-quiz.js?v=1796317250"></script>
+<script src="data/sql-glossary.js?v=1796317250"></script>
+<script src="assets/engine.js?v=1796317250"></script>
 </body>
 </html>

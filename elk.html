@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796315456">
-<link rel="stylesheet" href="assets/photos.css?v=1796315456">
-<link rel="stylesheet" href="assets/revision.css?v=1796315456">
+<link rel="stylesheet" href="assets/base.css?v=1796317250">
+<link rel="stylesheet" href="assets/photos.css?v=1796317250">
+<link rel="stylesheet" href="assets/revision.css?v=1796317250">
 </head>
 <body data-page="course" data-course="elk" data-title="ELK (Elasticsearch, Logstash, Kibana)">
 <div id="app" data-theme="papier">
@@ -170,7 +170,7 @@ engineer   → doc2</code></pre></div><div class="card"><span class="lab">L'anal
 <div class="pqrow"><span class="pq how">③ Comment</span> <span class="pq ex">④ Exemple</span></div>
 <h2>Écrire, ingérer en masse, rester cohérent</h2>
 <div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Le chemin d'une écriture</span><ul><li>Le document va au <b>shard primaire</b>, puis aux <b>répliques</b>.</li><li>Il est écrit dans un <b>tampon mémoire</b> et dans le <b>journal de transactions (translog)</b> pour ne pas le perdre.</li><li>Un <b>rafraîchissement</b> (<code>refresh</code>, par défaut <b>toutes les secondes</b>) le rend <b>cherchable</b> : recherche <b>quasi temps réel</b>, pas instantanée.</li><li>Les données forment des <b>segments immuables</b> ; mise à jour = nouveau document + ancien marqué supprimé ; <b>fusion</b> (merge) des segments en arrière-plan.</li></ul></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p>Segments <b>immuables</b> : une mise à jour coûte cher (réécriture du document). On évite les mises à jour fréquentes champ par champ.</p></div></div></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">L'API _bulk et l'idempotence</span><ul><li><b><code>_bulk</code></b> : des milliers d'opérations en <b>une requête</b> (format NDJSON) : beaucoup plus rapide qu'un appel par document.</li><li><b>Idempotence</b> : en fournissant un <b><code>_id</code> stable</b> (par exemple l'identifiant métier), rejouer l'ingestion <b>remplace</b> au lieu de <b>dupliquer</b>.</li><li>Lire sans tout charger : <b>générateurs</b> Python et envoi par lots (<a href="python.html">Python</a>).</li></ul></div><div class="code"><div class="codeh"><span>python · ingestion en masse</span><button class="cpy" type="button">Copier</button></div><pre><code>from elasticsearch import Elasticsearch, helpers
-es = Elasticsearch("http:<span class="c">//localhost:9200")</span>
+es = Elasticsearch("http://localhost:9200")
 actions = ({"_index": "offres", "_id": o["id"], "_source": o}   <span class="c"># _id stable</span>
            for o in lire_offres())                                <span class="c"># générateur</span>
 ok, erreurs = helpers.bulk(es, actions, raise_on_error=False)
@@ -259,10 +259,11 @@ print(ok, "indexés,", len(erreurs), "erreurs")</code></pre></div></div></div>
 filter {
   grok  { match =&gt; { "message" =&gt; "%{COMBINEDAPACHELOG}" } }
   date  { match =&gt; [ "timestamp", "dd/MMM/yyyy:HH:mm:ss Z" ] }
-  mutate { convert =&gt; { "bytes" =&gt; "integer" } }
-  geoip { source =&gt; "clientip" }
+  geoip { source =&gt; "[source][address]" target =&gt; "[source]" }
+  <span class="c"># Logstash 8 : grok produit des champs ECS ([source][address],</span>
+  <span class="c"># [http][response][body][bytes] déjà en entier) ; clientip et bytes = Logstash 7</span>
 }
-output { elasticsearch { hosts =&gt; ["http:<span class="c">//es:9200"] index =&gt; "web-%{+YYYY.MM.dd}" } }</span></code></pre></div><div class="card"><span class="lab">ECS</span><p><b>Elastic Common Schema</b> : noms de champs <b>standard</b> (<code>source.ip</code>, <code>http.response.status_code</code>) pour que logs de sources différentes soient comparables dans Kibana.</p></div></div></div>
+output { elasticsearch { hosts =&gt; ["http://es:9200"] index =&gt; "web-%{+YYYY.MM.dd}" } }</code></pre></div><div class="card"><span class="lab">ECS</span><p><b>Elastic Common Schema</b> : noms de champs <b>standard</b> (<code>source.ip</code>, <code>http.response.status_code</code>) pour que logs de sources différentes soient comparables dans Kibana.</p></div></div></div>
 </section>
 <section class="slide" data-ch="04" data-v="c">
 <div class="kicker">Chapitre 04 · Kibana et Logstash</div>
@@ -320,9 +321,9 @@ output { elasticsearch { hosts =&gt; ["http:<span class="c">//es:9200"] index =&
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796315456"></script>
-<script src="data/elk-quiz.js?v=1796315456"></script>
-<script src="data/elk-glossary.js?v=1796315456"></script>
-<script src="assets/engine.js?v=1796315456"></script>
+<script src="assets/icons.js?v=1796317250"></script>
+<script src="data/elk-quiz.js?v=1796317250"></script>
+<script src="data/elk-glossary.js?v=1796317250"></script>
+<script src="assets/engine.js?v=1796317250"></script>
 </body>
 </html>

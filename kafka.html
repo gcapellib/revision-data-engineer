@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796315456">
-<link rel="stylesheet" href="assets/photos.css?v=1796315456">
-<link rel="stylesheet" href="assets/revision.css?v=1796315456">
+<link rel="stylesheet" href="assets/base.css?v=1796317250">
+<link rel="stylesheet" href="assets/photos.css?v=1796317250">
+<link rel="stylesheet" href="assets/revision.css?v=1796317250">
 </head>
 <body data-page="course" data-course="kafka" data-title="Kafka">
 <div id="app" data-theme="papier">
@@ -110,7 +110,7 @@
 <section class="slide" data-ch="00" data-v="c">
 <div class="kicker">Immersion · 3 / 3 · À refaire sur ta machine</div>
 <h2>Premier contact : écrire un événement, le relire</h2>
-<p class="lead"><b>À faire —</b> dans le conteneur Kafka du cours, avec trois terminaux : un pour créer le topic, un pour écrire (producer), un pour lire (consumer). Les lignes qui commencent par <code>&gt;</code> sont ce que tu tapes ; celles en commentaire, ce que le consumer affiche.</p>
+<p class="lead"><b>À faire —</b> dans le conteneur Kafka (<code>docker exec -it &lt;nom&gt; bash</code> ; avec l'image <code>apache/kafka</code>, les scripts sont dans <code>/opt/kafka/bin/</code>). Trois terminaux : créer le topic, écrire (producer), lire (consumer). Les lignes qui commencent par <code>&gt;</code> sont ce que tu tapes (Ctrl + C pour quitter) ; celles en commentaire, ce que le consumer affiche.</p>
 <div class="grid g2">
   <div class="code"><div class="codeh"><span>bash · conteneur du cours</span><button class="cpy" type="button">Copier</button></div><pre><code>kafka-topics.sh --create --topic commandes \
   --partitions 3 --bootstrap-server localhost:9092   <span class="c"># le « registre »</span>
@@ -123,7 +123,8 @@ kafka-console-producer.sh --topic commandes \
 kafka-console-consumer.sh --topic commandes \
   --from-beginning --bootstrap-server localhost:9092  <span class="c"># on relit tout</span>
 <span class="c"># {"id": 1, "client": "C42", "total": 59.90}</span>
-<span class="c"># {"id": 2, "client": "C07", "total": 12.50}</span></code></pre></div>
+<span class="c"># {"id": 2, "client": "C07", "total": 12.50}</span>
+<span class="c"># (3 partitions : l'ordre entre deux messages peut s'inverser)</span></code></pre></div>
   <div style="display:grid;gap:1.1vh">
     <div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Le consumer a lu des messages écrits <b>avant</b> son lancement : Kafka les a <b>conservés</b>. Un deuxième consumer pourrait relire les mêmes messages, et la lecture ne les supprime pas. C'est la différence fondamentale avec une file de messages classique.</p></div>
     <div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Traiter la <b>vélocité</b> : justifier une architecture temps réel.</li><li>Ingérer et transporter de façon fiable (garanties de livraison).</li><li><b>C7–C9</b> — architecture découplée, orientée événements.</li></ul></div>
@@ -302,10 +303,18 @@ kafka-console-consumer.sh --topic commandes \
   image: apache/kafka
   ports: [<span class="s">"9092:9092"</span>]
   environment:
+    KAFKA_NODE_ID: 1
     KAFKA_PROCESS_ROLES: broker,controller   <span class="c"># mode KRaft</span>
     KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
     KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
-    KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1  <span class="c"># 1 seul nœud</span></code></pre></div>
+    KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+    KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+    KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+    KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1  <span class="c"># 1 seul nœud</span>
+    KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+    KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+<span class="c"># dès qu'une variable KAFKA_ est fournie, l'image n'applique plus sa configuration</span>
+<span class="c"># par défaut : toutes ces lignes sont nécessaires (testé avec apache/kafka:3.9.0)</span></code></pre></div>
   <div class="card"><span class="lab">LISTENERS vs ADVERTISED_LISTENERS</span><p><code>LISTENERS</code> : l'interface sur laquelle Kafka <b>écoute</b> dans son conteneur. <code>ADVERTISED_LISTENERS</code> : l'adresse que Kafka <b>communique aux clients</b> pour le joindre. Si elle est fausse (nom interne Docker donné à un client extérieur), la connexion initiale réussit puis échoue : piège classique en Docker.</p><p><b>Rétention</b> : par durée (<code>retention.ms</code>) ou par taille ; ou <b>compaction</b> (<i>log compaction</i>) qui garde le dernier message de chaque clé.</p></div>
 </div>
 </section>
@@ -584,9 +593,9 @@ c.subscribe([<span class="s">"temperatures"</span>])
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796315456"></script>
-<script src="data/kafka-quiz.js?v=1796315456"></script>
-<script src="data/kafka-glossary.js?v=1796315456"></script>
-<script src="assets/engine.js?v=1796315456"></script>
+<script src="assets/icons.js?v=1796317250"></script>
+<script src="data/kafka-quiz.js?v=1796317250"></script>
+<script src="data/kafka-glossary.js?v=1796317250"></script>
+<script src="assets/engine.js?v=1796317250"></script>
 </body>
 </html>

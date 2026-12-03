@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796315456">
-<link rel="stylesheet" href="assets/photos.css?v=1796315456">
-<link rel="stylesheet" href="assets/revision.css?v=1796315456">
+<link rel="stylesheet" href="assets/base.css?v=1796317250">
+<link rel="stylesheet" href="assets/photos.css?v=1796317250">
+<link rel="stylesheet" href="assets/revision.css?v=1796317250">
 </head>
 <body data-page="course" data-course="hadoop" data-title="Hadoop">
 <div id="app" data-theme="papier">
@@ -108,16 +108,16 @@
 <section class="slide" data-ch="00" data-v="c">
 <div class="kicker">Immersion · 3 / 3 · À refaire sur ta machine</div>
 <h2>Premier contact : déposer un fichier, le voir réparti</h2>
-<p class="lead"><b>À faire —</b> dans le cluster du cours (chapitre 02), avec un fichier <code>ventes.csv</code> d'environ 300 Mo. Les lignes en commentaire sous chaque commande montrent ce qui s'affiche.</p>
+<p class="lead"><b>À faire —</b> dans le cluster du cours (chapitre 02), avec un fichier <code>ventes.csv</code> d'environ 300 Mo. Les lignes en commentaire montrent ce qui s'affiche sur un cluster de production, réglé sur <b>3 copies</b> par défaut. Le cluster du cours est réglé sur <b>1 copie</b> (<code>dfs.replication</code>, chapitre 02) : tu y verras <code>1</code> à la place de <code>3</code>.</p>
 <div class="grid g2">
   <div class="code"><div class="codeh"><span>bash · dans le cluster du cours</span><button class="cpy" type="button">Copier</button></div><pre><code>hdfs dfs -mkdir -p /data                <span class="c"># un dossier dans HDFS</span>
 hdfs dfs -put ventes.csv /data/          <span class="c"># le fichier part sur le cluster</span>
-hdfs dfs -ls /data                       <span class="c"># on le voit comme un fichier normal…</span>
+hdfs dfs -ls -h /data                    <span class="c"># on le voit comme un fichier normal…</span>
 <span class="c"># -rw-r--r--  3 root supergroup  300 M  /data/ventes.csv</span>
-<span class="c">#             ↑ réplication : 3 copies</span>
+<span class="c">#             ↑ réplication : 3 copies (1 au cours)</span>
 hdfs fsck /data/ventes.csv -blocks       <span class="c"># …mais il est découpé :</span>
-<span class="c"># Total blocks: 3 (128 Mo + 128 Mo + 44 Mo)</span>
-<span class="c"># chaque bloc stocké sur 3 machines différentes</span></code></pre></div>
+<span class="c"># Total blocks (validated): 3   → 128 Mo + 128 Mo + 44 Mo</span>
+<span class="c"># chaque bloc stocké sur 3 machines différentes (en production)</span></code></pre></div>
   <div style="display:grid;gap:1.1vh">
     <div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Pour l'utilisateur, c'est un fichier comme un autre. Derrière, Hadoop l'a <b>découpé en blocs</b> et <b>copié trois fois</b> sur des machines différentes : un calcul peut lire les trois blocs en parallèle, et une machine peut tomber sans perte.</p></div>
     <div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Analyser un besoin Big Data (volume, vélocité, variété) et choisir une stratégie.</li><li>Ingérer, transformer, charger (NiFi, MapReduce, Hive).</li><li>Choisir le bon stockage (HDFS, Hive, HBase).</li><li><b>C7–C9</b> — justifier une architecture distribuée.</li></ul></div>
@@ -1349,7 +1349,7 @@ beeline -u jdbc:hive2://localhost:10000
 list ; describe <span class="s">'store'</span> ; exists <span class="s">'store'</span>
 put <span class="s">'store'</span>, <span class="s">'1001'</span>, <span class="s">'customer:name'</span>, <span class="s">'John White'</span>
 put <span class="s">'store'</span>, <span class="s">'1001'</span>, <span class="s">'sales:amount'</span>, <span class="s">'$400.00'</span>
-<span class="c"># → "0 row(s)" : HBase ne confirme RIEN</span>
+<span class="c"># → seulement « Took 0.08 seconds » : put ne confirme rien</span>
 get  <span class="s">'store'</span>, <span class="s">'1001'</span>                   <span class="c"># une ligne, par clé</span>
 scan <span class="s">'store'</span>                           <span class="c"># tout, trié par rowkey</span>
 scan <span class="s">'store'</span>, {STARTROW =&gt; <span class="s">'1001'</span>, STOPROW =&gt; <span class="s">'1003'</span>}
@@ -1360,7 +1360,7 @@ disable <span class="s">'store'</span> ; drop <span class="s">'store'</span>    
   <div style="display:grid;gap:1.1vh">
     <div class="card"><span class="lab">Namespaces</span><p>Regroupement logique de tables (≈ une base). Prédéfinis : <code>hbase</code> (tables système, dont <code>meta</code>) et <code>default</code>. <code>create_namespace 'ns'</code> · <code>create 'ns:table', 'cf'</code> · <code>list_namespace_tables 'ns'</code> · un namespace doit être <b>vide</b> pour être supprimé.</p></div>
     <div class="card"><span class="lab">Le tri gagne toujours (TD03)</span><p><code>put</code> dans l'ordre 2023, 1975, 2021 → <code>scan</code> renvoie <b>1975, 2021, 2023</b>. Ce n'est pas la valeur numérique qui décide mais les <b>octets</b> : '1' (0x31) &lt; '2' (0x32). Même règle que le tri du shuffle MapReduce.</p></div>
-    <div class="card"><span class="lab">« 0 row(s) » ne prouve rien</span><p>Le shell ne confirme ni <code>put</code> ni <code>create</code>. La seule preuve d'une écriture est une <b>lecture</b> : <code>get</code> ou <code>scan</code>.</p></div>
+    <div class="card"><span class="lab">Un put silencieux ne prouve rien</span><p>Après un <code>put</code>, le shell n'affiche que la durée (« Took … seconds » ; « 0 row(s) » en HBase 1.x), même si rien d'utile n'a été écrit. La seule preuve d'une écriture est une <b>lecture</b> : <code>get</code> ou <code>scan</code>.</p></div>
   </div>
 </div>
 </section>
@@ -1432,7 +1432,7 @@ conn.close()</code></pre></div>
   <div class="card"><span class="lab">Définition</span><p>Base <b>NoSQL orientée colonnes</b>, distribuée, sur <b>HDFS</b> (modèle Google Bigtable). Accès <b>aléatoire temps réel par rowkey</b>. Complète HDFS (batch) et Hive (SQL).</p></div>
   <div class="card"><span class="lab">Modèle</span><dl class="def"><dt>Cellule</dt><dd>(rowkey, cf:qualifier, timestamp) → valeur (byte[])</dd><dt>Schéma</dt><dd>seules les familles sont déclarées</dd><dt>Tri</dt><dd>par rowkey, ordre lexicographique des octets</dd><dt>Versions</dt><dd>un put ajoute une version ; pas de NULL stocké</dd></dl></div>
   <div class="card"><span class="lab">Architecture</span><dl class="def"><dt>HMaster</dt><dd>admin, assignation et équilibrage des régions</dd><dt>RegionServer</dt><dd>sert les régions ; Store = MemStore + HFiles ; 1 WAL</dd><dt>Région</dt><dd>plage de rowkeys, split à 1 Go (cluster)</dd><dt>ZooKeeper</dt><dd>Master unique, heartbeats, localisation</dd></dl></div>
-  <div class="card"><span class="lab">Commandes et pièges</span><div class="cmdlist"><div><code>create 't','cf'</code><span>table + familles</span></div><div><code>put / get / scan / count</code><span>écrire, lire</span></div><div><code>disable puis drop</code><span>supprimer</span></div></div><ul><li>« 0 row(s) » : ne confirme rien → vérifier par get/scan.</li><li>Écriture : WAL → MemStore → flush HFile → compaction.</li><li>Rowkey monotone → hotspotting (saler, hasher).</li><li>HappyBase = Thrift 9090 ; ordre ZK → HBase → Thrift.</li></ul></div>
+  <div class="card"><span class="lab">Commandes et pièges</span><div class="cmdlist"><div><code>create 't','cf'</code><span>table + familles</span></div><div><code>put / get / scan / count</code><span>écrire, lire</span></div><div><code>disable puis drop</code><span>supprimer</span></div></div><ul><li><code>put</code> n'affiche que sa durée : vérifier par get/scan.</li><li>Écriture : WAL → MemStore → flush HFile → compaction.</li><li>Rowkey monotone → hotspotting (saler, hasher).</li><li>HappyBase = Thrift 9090 ; ordre ZK → HBase → Thrift.</li></ul></div>
 </div>
 </section>
 
@@ -1712,9 +1712,9 @@ conn.close()</code></pre></div>
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796315456"></script>
-<script src="data/hadoop-quiz.js?v=1796315456"></script>
-<script src="data/hadoop-glossary.js?v=1796315456"></script>
-<script src="assets/engine.js?v=1796315456"></script>
+<script src="assets/icons.js?v=1796317250"></script>
+<script src="data/hadoop-quiz.js?v=1796317250"></script>
+<script src="data/hadoop-glossary.js?v=1796317250"></script>
+<script src="assets/engine.js?v=1796317250"></script>
 </body>
 </html>

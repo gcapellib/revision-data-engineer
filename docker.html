@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796315456">
-<link rel="stylesheet" href="assets/photos.css?v=1796315456">
-<link rel="stylesheet" href="assets/revision.css?v=1796315456">
+<link rel="stylesheet" href="assets/base.css?v=1796317250">
+<link rel="stylesheet" href="assets/photos.css?v=1796317250">
+<link rel="stylesheet" href="assets/revision.css?v=1796317250">
 </head>
 <body data-page="course" data-course="docker" data-title="Docker">
 <div id="app" data-theme="papier">
@@ -172,11 +172,14 @@ docker rm web ; docker container prune   <span class="c"># supprimer un ou tous 
 <div class="kicker">Chapitre 02 · Images et Dockerfile</div>
 <div class="pqrow"><span class="pq why2">① Pourquoi</span> <span class="pq">② Quoi</span></div>
 <h2>Une image = des couches empilées, décrites par un Dockerfile</h2>
-<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">Le Dockerfile</span><p>Un fichier texte, <b>une instruction par ligne</b>, lu de haut en bas. Chaque instruction qui modifie le système de fichiers crée une <b>couche</b> (layer) en lecture seule. Les couches sont <b>mises en cache</b> et partagées entre images.</p></div><div class="card"><span class="lab">Les instructions à connaître</span><ul><li><code>FROM</code> image de départ · <code>WORKDIR</code> dossier de travail</li><li><code>COPY</code> fichiers de l'hôte · <code>RUN</code> commande à la <b>construction</b></li><li><code>ENV</code> variable · <code>EXPOSE</code> port documenté</li><li><code>CMD</code> / <code>ENTRYPOINT</code> commande à l'<b>exécution</b></li></ul></div><div class="analogy"><b>Analogie —</b> une recette en étapes numérotées. Si l'étape 3 n'a pas changé, on reprend le plat déjà préparé ; on ne refait que ce qui suit la première étape modifiée.</div></div><div class="code"><div class="codeh"><span>Dockerfile · API Python</span><button class="cpy" type="button">Copier</button></div><pre><code>FROM python:3.11-slim            <span class="c"># image de base légère</span>
+<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">Le Dockerfile</span><p>Un fichier texte, <b>une instruction par ligne</b>, lu de haut en bas. Chaque instruction qui modifie le système de fichiers crée une <b>couche</b> (layer) en lecture seule. Les couches sont <b>mises en cache</b> et partagées entre images.</p></div><div class="card"><span class="lab">Les instructions à connaître</span><ul><li><code>FROM</code> image de départ · <code>WORKDIR</code> dossier de travail</li><li><code>COPY</code> fichiers de l'hôte · <code>RUN</code> commande à la <b>construction</b></li><li><code>ENV</code> variable · <code>EXPOSE</code> port documenté</li><li><code>CMD</code> / <code>ENTRYPOINT</code> commande à l'<b>exécution</b></li></ul></div><div class="analogy"><b>Analogie —</b> une recette en étapes numérotées. Si l'étape 3 n'a pas changé, on reprend le plat déjà préparé ; on ne refait que ce qui suit la première étape modifiée.</div></div><div class="code"><div class="codeh"><span>Dockerfile · API Python</span><button class="cpy" type="button">Copier</button></div><pre><code><span class="c"># image de base légère</span>
+FROM python:3.11-slim
 WORKDIR /code
-COPY requirements.txt .          <span class="c"># d'abord les dépendances...</span>
+<span class="c"># d'abord les dépendances...</span>
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY api/ ./api/                 <span class="c"># ...puis le code (change souvent)</span>
+<span class="c"># ...puis le code (change souvent)</span>
+COPY api/ ./api/
 EXPOSE 80
 CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "80"]
 <span class="c"># docker build -t digicheese-api .   puis   docker run -p 8000:80 digicheese-api</span></code></pre></div></div>
@@ -185,14 +188,19 @@ CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "80"]
 <div class="kicker">Chapitre 02 · Images et Dockerfile</div>
 <div class="pqrow"><span class="pq how">③ Comment</span> <span class="pq ex">④ Exemple</span></div>
 <h2>Cache, CMD contre ENTRYPOINT, multi-stage</h2>
-<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ordre = cache</span><p>Docker réutilise une couche si l'instruction <b>et tout ce qui précède</b> sont inchangés. On place donc ce qui change <b>rarement</b> en haut (dépendances) et ce qui change <b>souvent</b> en bas (code). Copier le code avant <code>pip install</code> relancerait l'installation à chaque modification.</p></div><div class="card"><span class="lab">CMD contre ENTRYPOINT</span><ul><li><code>CMD</code> : commande <b>par défaut</b>, remplaçable par les arguments de <code>docker run</code>.</li><li><code>ENTRYPOINT</code> : exécutable <b>fixe</b> ; les arguments de <code>docker run</code> s'y ajoutent.</li><li>Forme <b>exec</b> <code>["a","b"]</code> (sans shell) préférée : le signal d'arrêt atteint le processus.</li></ul></div></div><div style="display:grid;gap:1.2vh"><div class="code"><div class="codeh"><span>Dockerfile · multi-stage</span><button class="cpy" type="button">Copier</button></div><pre><code>FROM python:3.11 AS builder          <span class="c"># étape 1 : outils de build</span>
+<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ordre = cache</span><p>Docker réutilise une couche si l'instruction <b>et tout ce qui précède</b> sont inchangés. On place donc ce qui change <b>rarement</b> en haut (dépendances) et ce qui change <b>souvent</b> en bas (code). Copier le code avant <code>pip install</code> relancerait l'installation à chaque modification.</p></div><div class="card"><span class="lab">CMD contre ENTRYPOINT</span><ul><li><code>CMD</code> : commande <b>par défaut</b>, remplaçable par les arguments de <code>docker run</code>.</li><li><code>ENTRYPOINT</code> : exécutable <b>fixe</b> ; les arguments de <code>docker run</code> s'y ajoutent.</li><li>Forme <b>exec</b> <code>["a","b"]</code> (sans shell) préférée : le signal d'arrêt atteint le processus.</li></ul></div></div><div style="display:grid;gap:1.2vh"><div class="code"><div class="codeh"><span>Dockerfile · multi-stage</span><button class="cpy" type="button">Copier</button></div><pre><code><span class="c"># étape 1 : outils de build</span>
+FROM python:3.11 AS builder
 WORKDIR /code
 COPY requirements.txt .
 RUN pip install --user -r requirements.txt
 
-FROM python:3.11-slim                <span class="c"># étape 2 : image finale</span>
-RUN useradd --create-home app        <span class="c"># utilisateur non root</span>
+<span class="c"># étape 2 : image finale</span>
+FROM python:3.11-slim
+<span class="c"># utilisateur non root</span>
+RUN useradd --create-home app
 COPY --from=builder /root/.local /home/app/.local
+<span class="c"># rendre visibles les commandes installées (uvicorn)</span>
+ENV PATH=/home/app/.local/bin:$PATH
 COPY api/ ./api/
 USER app
 CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0"]</code></pre></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p>Le <b>multi-stage</b> ne garde dans l'image finale que ce qui sert à l'exécution : image plus petite, moins de surface d'attaque.</p></div></div></div></div>
@@ -216,7 +224,7 @@ docker scout cves ana/api:1.0       <span class="c"># détail des CVE par paquet
 <div class="kicker">Chapitre 02 · Images et Dockerfile</div>
 <div class="pqrow"><span class="pq trap">⑤ Pièges</span> <span class="pq sum">⑥ Résumé</span></div>
 <h2>Pièges de construction</h2>
-<div class="grid g2"><div class="trap-list"><div><b>Mettre un secret dans l'image</b> (<code>ENV PASSWORD=…</code>) : il reste lisible dans les couches. Utiliser variables d'exécution ou secrets.</div><div><b>Utiliser <code>latest</code></b> : le contenu change sans prévenir ; épingler une version (<code>python:3.11-slim</code>).</div><div><b>Oublier <code>.dockerignore</code></b> : <code>.git</code>, <code>.env</code>, <code><i>pycache</i></code> partent dans le contexte de build.</div><div><b><code>RUN</code> séparés pour <code>apt-get update</code> et <code>install</code></b> : le cache sert un index périmé ; les enchaîner avec <code>&amp;&amp;</code>.</div><div><b>Lancer en root</b> : créer un utilisateur et passer <code>USER</code>.</div></div><ol class="sum-list"><li>Dockerfile : <code>FROM</code>, <code>WORKDIR</code>, <code>COPY</code>, <code>RUN</code>, <code>CMD</code>.</li><li>Une instruction = une couche, mise en cache : ordre du plus stable au plus changeant.</li><li><code>RUN</code> à la construction ; <code>CMD</code>/<code>ENTRYPOINT</code> à l'exécution.</li><li>Multi-stage + utilisateur non root + <code>.dockerignore</code> : image petite et sûre.</li></ol></div>
+<div class="grid g2"><div class="trap-list"><div><b>Mettre un secret dans l'image</b> (<code>ENV PASSWORD=…</code>) : il reste lisible dans les couches. Utiliser variables d'exécution ou secrets.</div><div><b>Utiliser <code>latest</code></b> : le contenu change sans prévenir ; épingler une version (<code>python:3.11-slim</code>).</div><div><b>Oublier <code>.dockerignore</code></b> : <code>.git</code>, <code>.env</code>, <code>__pycache__</code> partent dans le contexte de build.</div><div><b><code>RUN</code> séparés pour <code>apt-get update</code> et <code>install</code></b> : le cache sert un index périmé ; les enchaîner avec <code>&amp;&amp;</code>.</div><div><b>Lancer en root</b> : créer un utilisateur et passer <code>USER</code>.</div></div><ol class="sum-list"><li>Dockerfile : <code>FROM</code>, <code>WORKDIR</code>, <code>COPY</code>, <code>RUN</code>, <code>CMD</code>.</li><li>Une instruction = une couche, mise en cache : ordre du plus stable au plus changeant.</li><li><code>RUN</code> à la construction ; <code>CMD</code>/<code>ENTRYPOINT</code> à l'exécution.</li><li>Multi-stage + utilisateur non root + <code>.dockerignore</code> : image petite et sûre.</li></ol></div>
 </section>
 <section class="slide" data-ch="02" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/docker.png" alt="Logo Docker"></div>
@@ -384,9 +392,9 @@ docker compose down -v           <span class="c"># ... et SUPPRIME les volumes</
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796315456"></script>
-<script src="data/docker-quiz.js?v=1796315456"></script>
-<script src="data/docker-glossary.js?v=1796315456"></script>
-<script src="assets/engine.js?v=1796315456"></script>
+<script src="assets/icons.js?v=1796317250"></script>
+<script src="data/docker-quiz.js?v=1796317250"></script>
+<script src="data/docker-glossary.js?v=1796317250"></script>
+<script src="assets/engine.js?v=1796317250"></script>
 </body>
 </html>

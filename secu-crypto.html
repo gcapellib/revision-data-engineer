@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796315456">
-<link rel="stylesheet" href="assets/photos.css?v=1796315456">
-<link rel="stylesheet" href="assets/revision.css?v=1796315456">
+<link rel="stylesheet" href="assets/base.css?v=1796317250">
+<link rel="stylesheet" href="assets/photos.css?v=1796317250">
+<link rel="stylesheet" href="assets/revision.css?v=1796317250">
 </head>
 <body data-page="course" data-course="secu-crypto" data-title="Sécurité : cryptographie">
 <div id="app" data-theme="papier">
@@ -231,7 +231,7 @@ random.randint(0, 9)                   <span class="c"># PRNG de simulation : JA
 <div class="kicker">Chapitre 04 · TLS, certificats et PKI</div>
 <div class="pqrow"><span class="pq why2">① Pourquoi</span> <span class="pq">② Quoi</span></div>
 <h2>TLS : sécuriser le transport</h2>
-<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">Ce que TLS apporte</span><p><b>TLS</b> (Transport Layer Security) protège une connexion : <b>confidentialité</b> (chiffrement), <b>intégrité</b> (AEAD) et <b>authenticité du serveur</b> (certificat). <b>HTTPS = HTTP sur TLS</b>. SSL est obsolète ; TLS 1.0 et 1.1 sont abandonnés ; viser <b>TLS 1.2 ou 1.3</b>.</p></div><div class="card"><span class="lab">La poignée de main TLS 1.3</span><ul><li>1. Le client propose ses <b>algorithmes</b> et une <b>valeur ECDHE</b> (clé éphémère).</li><li>2. Le serveur répond avec sa valeur ECDHE et son <b>certificat</b>, prouvé par une <b>signature</b>.</li><li>3. Les deux <b>calculent le secret partagé</b>, dérivent des clés de session.</li><li>4. Les données sont chiffrées en <b>AEAD</b>. Un seul aller-retour (<b>1-RTT</b>).</li></ul></div></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Propriétés à connaître</span><ul><li><b>Confidentialité persistante</b> (forward secrecy) : clés <b>éphémères</b> ; voler la clé privée du serveur plus tard ne permet pas de déchiffrer les anciennes sessions. C'est pourquoi TLS 1.3 a <b>supprimé l'échange de clés RSA</b>, encore permis en 1.2 : seul (EC)DHE reste, RSA ne fait plus que <b>signer</b>.</li><li><b>HSTS</b> (<code>Strict-Transport-Security</code>) : le navigateur n'utilise <b>que HTTPS</b> pour ce domaine.</li><li><b>mTLS</b> (TLS mutuel) : le <b>client</b> présente aussi un certificat ; usage entre services.</li></ul></div><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>curl -vI https:<span class="c">//exemple.fr 2&gt;&amp;1 | grep -E "TLS|subject|issuer|expire"</span>
+<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">Ce que TLS apporte</span><p><b>TLS</b> (Transport Layer Security) protège une connexion : <b>confidentialité</b> (chiffrement), <b>intégrité</b> (AEAD) et <b>authenticité du serveur</b> (certificat). <b>HTTPS = HTTP sur TLS</b>. SSL est obsolète ; TLS 1.0 et 1.1 sont abandonnés ; viser <b>TLS 1.2 ou 1.3</b>.</p></div><div class="card"><span class="lab">La poignée de main TLS 1.3</span><ul><li>1. Le client propose ses <b>algorithmes</b> et une <b>valeur ECDHE</b> (clé éphémère).</li><li>2. Le serveur répond avec sa valeur ECDHE et son <b>certificat</b>, prouvé par une <b>signature</b>.</li><li>3. Les deux <b>calculent le secret partagé</b>, dérivent des clés de session.</li><li>4. Les données sont chiffrées en <b>AEAD</b>. Un seul aller-retour (<b>1-RTT</b>).</li></ul></div></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Propriétés à connaître</span><ul><li><b>Confidentialité persistante</b> (forward secrecy) : clés <b>éphémères</b> ; voler la clé privée du serveur plus tard ne permet pas de déchiffrer les anciennes sessions. C'est pourquoi TLS 1.3 a <b>supprimé l'échange de clés RSA</b>, encore permis en 1.2 : seul (EC)DHE reste, RSA ne fait plus que <b>signer</b>.</li><li><b>HSTS</b> (<code>Strict-Transport-Security</code>) : le navigateur n'utilise <b>que HTTPS</b> pour ce domaine.</li><li><b>mTLS</b> (TLS mutuel) : le <b>client</b> présente aussi un certificat ; usage entre services.</li></ul></div><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>curl -vI https://exemple.fr 2&gt;&amp;1 | grep -E "TLS|subject|issuer|expire"
 <span class="c"># * TLSv1.3 / TLS_AES_256_GCM_SHA384</span>
 <span class="c"># *  subject: CN=exemple.fr   issuer: C=US, O=Let's Encrypt   expire date: ...</span></code></pre></div></div></div>
 </section>
@@ -332,7 +332,8 @@ random.randint(0, 9)                   <span class="c"># PRNG de simulation : JA
 <div class="pqrow"><span class="pq how">③ Comment</span> <span class="pq ex">④ Exemple</span></div>
 <h2>Les secrets : où ils vivent et comment ils tournent</h2>
 <div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">Un secret, c'est quoi</span><p>Mot de passe de base, clé d'API, jeton, clé privée, certificat : tout ce qui <b>donne accès</b>. <b>Pourquoi c'est grave</b> : un secret commité reste dans <b>tout l'historique</b> Git ; des robots scrutent les dépôts publics en <b>quelques minutes</b>.</p></div><div class="card"><span class="lab">Bonnes pratiques</span><ul><li><b>Jamais dans le code ni dans Git</b> (<code>.gitignore</code>, <a href="git.html">Git</a>).</li><li>Un <b>coffre</b> (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, <b>Docker secrets</b>) ; l'application les lit <b>à l'exécution</b>.</li><li><b>Moindre privilège</b> : un secret par usage, aux droits minimaux.</li><li><b>Rotation</b> régulière et immédiate après un départ ou une fuite.</li><li><b>Détection</b> automatique des secrets (gitleaks, GitHub secret scanning) dans le CI.</li></ul></div></div><div style="display:grid;gap:1.2vh"><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code><span class="c"># MAUVAIS : secret dans l'image ou le dépôt</span>
-ENV DB_PASSWORD=azerty            <span class="c"># lisible dans les couches de l'image</span>
+<span class="c"># lisible dans les couches de l'image</span>
+ENV DB_PASSWORD=azerty
 <span class="c"># MIEUX : injecté à l'exécution depuis un coffre</span>
 docker run -e DB_PASSWORD_FILE=/run/secrets/db_pwd ...
 gitleaks detect --source .        <span class="c"># recherche des secrets dans le dépôt et l'historique</span></code></pre></div><div class="card"><span class="lab">Identités plutôt que secrets</span><p>Quand c'est possible, <b>supprimer</b> le secret : identités gérées, jetons éphémères (<a href="securite.html">identité des pipelines</a>). Un secret qui n'existe pas ne peut pas fuiter.</p></div></div></div>
@@ -393,9 +394,9 @@ gitleaks detect --source .        <span class="c"># recherche des secrets dans l
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796315456"></script>
-<script src="data/secu-crypto-quiz.js?v=1796315456"></script>
-<script src="data/secu-crypto-glossary.js?v=1796315456"></script>
-<script src="assets/engine.js?v=1796315456"></script>
+<script src="assets/icons.js?v=1796317250"></script>
+<script src="data/secu-crypto-quiz.js?v=1796317250"></script>
+<script src="data/secu-crypto-glossary.js?v=1796317250"></script>
+<script src="assets/engine.js?v=1796317250"></script>
 </body>
 </html>

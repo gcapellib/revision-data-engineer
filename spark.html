@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796315456">
-<link rel="stylesheet" href="assets/photos.css?v=1796315456">
-<link rel="stylesheet" href="assets/revision.css?v=1796315456">
+<link rel="stylesheet" href="assets/base.css?v=1796317250">
+<link rel="stylesheet" href="assets/photos.css?v=1796317250">
+<link rel="stylesheet" href="assets/revision.css?v=1796317250">
 </head>
 <body data-page="course" data-course="spark" data-title="Spark">
 <div id="app" data-theme="papier">
@@ -115,11 +115,13 @@ ventes = spark.read.parquet(<span class="s">"lake/ventes"</span>)               
        .agg(F.sum(<span class="s">"total"</span>).alias(<span class="s">"ca"</span>))
        .orderBy(F.desc(<span class="s">"ca"</span>))
        .show(3))                                                <span class="c"># l'action qui déclenche tout</span>
-<span class="c"># +------+---------+</span>
-<span class="c"># |store |       ca|</span>
-<span class="c"># |Paris | 1284.60 |</span>
-<span class="c"># |Lyon  |  962.40 |</span>
-<span class="c"># |Lille |  311.20 |</span></code></pre></div>
+<span class="c"># +-----+------+</span>
+<span class="c"># |store|    ca|</span>
+<span class="c"># +-----+------+</span>
+<span class="c"># |Paris|1284.6|</span>
+<span class="c"># | Lyon| 962.4|</span>
+<span class="c"># |Lille| 311.2|</span>
+<span class="c"># +-----+------+</span></code></pre></div>
   <div style="display:grid;gap:1.1vh">
     <div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Le même code tourne sur ton portable (<code>local[*]</code>) ou sur 200 machines : seule la configuration change. Rien ne se calcule avant <code>show()</code> : Spark a d'abord construit et optimisé le plan.</p></div>
     <div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Justifier Spark face à pandas, MapReduce ou SQL.</li><li>Construire et <b>optimiser</b> un ETL.</li><li>Organiser les données (Parquet partitionné).</li><li>Préparer les données des modèles d'IA.</li></ul></div>
@@ -876,9 +878,9 @@ rejets = msg.filter(F.col(<span class="s">"m.order_id"</span>).isNull())   <span
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796315456"></script>
-<script src="data/spark-quiz.js?v=1796315456"></script>
-<script src="data/spark-glossary.js?v=1796315456"></script>
-<script src="assets/engine.js?v=1796315456"></script>
+<script src="assets/icons.js?v=1796317250"></script>
+<script src="data/spark-quiz.js?v=1796317250"></script>
+<script src="data/spark-glossary.js?v=1796317250"></script>
+<script src="assets/engine.js?v=1796317250"></script>
 </body>
 </html>

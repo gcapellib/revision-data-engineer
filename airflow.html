@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796315456">
-<link rel="stylesheet" href="assets/photos.css?v=1796315456">
-<link rel="stylesheet" href="assets/revision.css?v=1796315456">
+<link rel="stylesheet" href="assets/base.css?v=1796317250">
+<link rel="stylesheet" href="assets/photos.css?v=1796317250">
+<link rel="stylesheet" href="assets/revision.css?v=1796317250">
 </head>
 <body data-page="course" data-course="airflow" data-title="Airflow &amp; S3 (MinIO)">
 <div id="app" data-theme="papier">
@@ -226,10 +226,10 @@ s3 = boto3.client(<span class="s">"s3"</span>,
     aws_access_key_id=os.getenv(<span class="s">"S3_KEY"</span>),
     aws_secret_access_key=os.getenv(<span class="s">"S3_SECRET"</span>))
 <span class="c"># ne lister QUE la partition utile</span>
-pages = s3.list_objects_v2(Bucket=<span class="s">"data-lake"</span>,
-            Prefix=<span class="s">"raw/sales/year=2026/month=03/"</span>)
+rep = s3.list_objects_v2(Bucket=<span class="s">"data-lake"</span>,   <span class="c"># 1 000 objets max par appel :</span>
+            Prefix=<span class="s">"raw/sales/year=2026/month=03/"</span>)  <span class="c"># au-delà : s3.get_paginator("list_objects_v2")</span>
 ca = {}
-<span class="kw">for</span> obj <span class="kw">in</span> pages.get(<span class="s">"Contents"</span>, []):
+<span class="kw">for</span> obj <span class="kw">in</span> rep.get(<span class="s">"Contents"</span>, []):
     body = s3.get_object(Bucket=<span class="s">"data-lake"</span>, Key=obj[<span class="s">"Key"</span>])[<span class="s">"Body"</span>]
     <span class="kw">for</span> row <span class="kw">in</span> csv.DictReader(io.StringIO(body.read().decode())):
         ca[row[<span class="s">"region"</span>]] = ca.get(row[<span class="s">"region"</span>], 0) + float(row[<span class="s">"amount"</span>])
@@ -306,7 +306,7 @@ s3.put_object(Bucket=<span class="s">"data-lake"</span>, Key=<span class="s">"cu
 <div class="pqrow"><span class="pq how">③ Comment</span> <span class="pq ex">④ Exemple</span></div>
 <h2>Anatomie d'une policy de moindre privilège</h2>
 <div class="grid g2">
-  <div class="code"><div class="codeh"><span>json · policy du job « transform »</span><button class="cpy" type="button">Copier</button></div><pre><code>{ <span class="s">"Version"</span>: <span class="s">"2012-10-17"</span>,
+  <div class="code"><div class="codeh"><span>json · policy du job « transform » (les // sont des annotations : à retirer, JSON n'accepte pas de commentaires)</span><button class="cpy" type="button">Copier</button></div><pre><code>{ <span class="s">"Version"</span>: <span class="s">"2012-10-17"</span>,
   <span class="s">"Statement"</span>: [
     { <span class="s">"Sid"</span>: <span class="s">"LireRaw"</span>, <span class="s">"Effect"</span>: <span class="s">"Allow"</span>,
       <span class="s">"Action"</span>: [<span class="s">"s3:GetObject"</span>, <span class="s">"s3:ListBucket"</span>],
@@ -657,9 +657,12 @@ s3.put_object(Bucket=<span class="s">"data-lake"</span>, Key=<span class="s">"cu
     <div class="code"><div class="codeh"><span>python · règles appliquées avant Silver</span><button class="cpy" type="button">Copier</button></div><pre><code>RULES = [(<span class="s">"price_positive"</span>,  <span class="kw">lambda</span> e: float(e[<span class="s">"price"</span>]) &gt; 0),
          (<span class="s">"quantity_valid"</span>,  <span class="kw">lambda</span> e: int(e[<span class="s">"quantity"</span>]) &gt;= 1),
          (<span class="s">"status_known"</span>,    <span class="kw">lambda</span> e: e[<span class="s">"status"</span>] <span class="kw">in</span> STATUTS)]
+<span class="kw">def</span> respecte(regle, e):            <span class="c"># « abc » ou champ absent = règle violée,</span>
+    <span class="kw">try</span>: <span class="kw">return</span> regle(e)               <span class="c"># pas un plantage de tout le lot</span>
+    <span class="kw">except</span> (ValueError, TypeError, KeyError): <span class="kw">return</span> False
 valides, rejets = [], []
 <span class="kw">for</span> e <span class="kw">in</span> events:
-    ko = [nom <span class="kw">for</span> nom, ok <span class="kw">in</span> RULES <span class="kw">if not</span> ok(e)]
+    ko = [nom <span class="kw">for</span> nom, ok <span class="kw">in</span> RULES <span class="kw">if not</span> respecte(ok, e)]
     (rejets <span class="kw">if</span> ko <span class="kw">else</span> valides).append({**e, <span class="s">"_reject"</span>: ko} <span class="kw">if</span> ko <span class="kw">else</span> e)
 put_json(<span class="s">f"quarantine/orders/{ds}.json"</span>, rejets)   <span class="c"># jamais supprimés</span>
 taux = len(rejets) / max(len(events), 1)
@@ -844,9 +847,9 @@ taux = len(rejets) / max(len(events), 1)
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796315456"></script>
-<script src="data/airflow-quiz.js?v=1796315456"></script>
-<script src="data/airflow-glossary.js?v=1796315456"></script>
-<script src="assets/engine.js?v=1796315456"></script>
+<script src="assets/icons.js?v=1796317250"></script>
+<script src="data/airflow-quiz.js?v=1796317250"></script>
+<script src="data/airflow-glossary.js?v=1796317250"></script>
+<script src="assets/engine.js?v=1796317250"></script>
 </body>
 </html>

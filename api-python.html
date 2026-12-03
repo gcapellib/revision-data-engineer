@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796315456">
-<link rel="stylesheet" href="assets/photos.css?v=1796315456">
-<link rel="stylesheet" href="assets/revision.css?v=1796315456">
+<link rel="stylesheet" href="assets/base.css?v=1796317250">
+<link rel="stylesheet" href="assets/photos.css?v=1796317250">
+<link rel="stylesheet" href="assets/revision.css?v=1796317250">
 </head>
 <body data-page="course" data-course="api-python" data-title="API Python (FastAPI)">
 <div id="app" data-theme="papier">
@@ -231,7 +231,7 @@ class Client(SQLModel, table=True):
     nom: str = Field(index=True)
     ville: str | None = None
 
-engine = create_engine("sqlite:<span class="c">///base.db")</span>
+engine = create_engine("sqlite:///base.db")
 SQLModel.metadata.create_all(engine)
 
 with Session(engine) as s:
@@ -315,7 +315,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre></div><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>docker compose up -d --build              <span class="c"># API + PostgreSQL</span>
 docker compose exec api pytest -q         <span class="c"># tests DANS le conteneur</span>
-docker compose down</code></pre></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p><code>--host 0.0.0.0</code> est indispensable : avec <code>127.0.0.1</code>, Uvicorn n'écoute que l'intérieur du conteneur et le port publié ne répond pas.</p></div></div></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Compose : l'API et sa base</span><ul><li>Deux <b>services</b> : <code>api</code> (construit depuis le Dockerfile) et <code>db</code> (image PostgreSQL ou MariaDB, <b>volume</b> nommé).</li><li>L'URL de connexion vient d'une <b>variable d'environnement</b> : l'hôte est le <b>nom du service</b> <code>db</code>.</li><li>Le détail des images, volumes, réseaux et healthchecks est dans <a href="docker.html">Docker</a>.</li></ul></div><div class="card"><span class="lab">Bonnes pratiques du support</span><ul><li><b>Environnements séparés</b> : <code>docker-compose.override.yml</code> en développement, <code>.env.dev</code> et <code>.env.prod</code>, image de production <b>multi-stage</b>.</li><li><b>Sécurité</b> : aucun secret dans l'image ; <code>.dockerignore</code> exclut <code>.env</code>, <code>.git</code>, <code><i>pycache</i></code>.</li><li><b>Optimisation</b> : image officielle <code>slim</code>, <code>--no-cache-dir</code>, <code>COPY requirements.txt</code> avant le code.</li></ul></div><div class="card"><span class="lab">Aller plus loin sur les tests</span><p>Comparaison <b>pytest / unittest</b>, mesure de <b>couverture</b> avec <code>pytest-cov</code>, mocks et fixtures : voir <a href="tests-python.html">Tests unitaires (Python)</a>. Pour explorer la base pendant le développement, un client graphique comme <b>DBeaver</b> suffit.</p></div></div></div>
+docker compose down</code></pre></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p><code>--host 0.0.0.0</code> est indispensable : avec <code>127.0.0.1</code>, Uvicorn n'écoute que l'intérieur du conteneur et le port publié ne répond pas.</p></div></div></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Compose : l'API et sa base</span><ul><li>Deux <b>services</b> : <code>api</code> (construit depuis le Dockerfile) et <code>db</code> (image PostgreSQL ou MariaDB, <b>volume</b> nommé).</li><li>L'URL de connexion vient d'une <b>variable d'environnement</b> : l'hôte est le <b>nom du service</b> <code>db</code>.</li><li>Le détail des images, volumes, réseaux et healthchecks est dans <a href="docker.html">Docker</a>.</li></ul></div><div class="card"><span class="lab">Bonnes pratiques du support</span><ul><li><b>Environnements séparés</b> : <code>docker-compose.override.yml</code> en développement, <code>.env.dev</code> et <code>.env.prod</code>, image de production <b>multi-stage</b>.</li><li><b>Sécurité</b> : aucun secret dans l'image ; <code>.dockerignore</code> exclut <code>.env</code>, <code>.git</code>, <code>__pycache__</code>.</li><li><b>Optimisation</b> : image officielle <code>slim</code>, <code>--no-cache-dir</code>, <code>COPY requirements.txt</code> avant le code.</li></ul></div><div class="card"><span class="lab">Aller plus loin sur les tests</span><p>Comparaison <b>pytest / unittest</b>, mesure de <b>couverture</b> avec <code>pytest-cov</code>, mocks et fixtures : voir <a href="tests-python.html">Tests unitaires (Python)</a>. Pour explorer la base pendant le développement, un client graphique comme <b>DBeaver</b> suffit.</p></div></div></div>
 </section>
 <section class="slide" data-ch="04" data-v="c">
 <div class="kicker">Chapitre 04 · Organisation, erreurs et tests</div>
@@ -373,9 +373,9 @@ docker compose down</code></pre></div><div class="note"><i><svg class="ico" aria
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796315456"></script>
-<script src="data/api-python-quiz.js?v=1796315456"></script>
-<script src="data/api-python-glossary.js?v=1796315456"></script>
-<script src="assets/engine.js?v=1796315456"></script>
+<script src="assets/icons.js?v=1796317250"></script>
+<script src="data/api-python-quiz.js?v=1796317250"></script>
+<script src="data/api-python-glossary.js?v=1796317250"></script>
+<script src="assets/engine.js?v=1796317250"></script>
 </body>
 </html>
