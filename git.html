@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="git" data-title="Git">
 <div id="app" data-theme="papier">
@@ -72,15 +72,17 @@
 </svg></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · À refaire sur ta machine</div>
 <h2>Premier contact : de zéro à un commit poussé</h2>
+<p class="lead"><b>À faire —</b> Git installé et un dossier contenant un fichier <code>rapport.md</code>. Tape les commandes une par une ; la ligne sous <code>git log</code> montre ce qui s'affiche. Les deux dernières demandent un dépôt GitHub à toi : remplace l'adresse.</p>
 <div class="grid g2"><div class="code"><div class="codeh"><span>shell · Git</span><button class="cpy" type="button">Copier</button></div><pre><code>git init                          <span class="c"># crée le dépôt (dossier .git)</span>
 git add rapport.md                <span class="c"># place le fichier dans l'index</span>
 git commit -m "Ajoute le rapport" <span class="c"># enregistre un instantané</span>
-git log <span class="c">--oneline                 # historique</span>
-<span class="c"># a1b2c3d Ajoute le rapport</span>
+git log --oneline                 <span class="c"># historique</span>
+<span class="c"># affiche : a1b2c3d Ajoute le rapport</span>
 git remote add origin https:<span class="c">//github.com/equipe/projet.git</span>
-git push -u origin main           <span class="c"># envoie la branche main</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Trois temps : <b>modifier</b>, <b>indexer</b> (<code>add</code>), <b>enregistrer</b> (<code>commit</code>). Le commit est <b>local</b> : rien n'est partagé tant qu'on n'a pas fait <code>push</code>. Chaque commit a un <b>hash</b> (identifiant) et un message qui dit <b>pourquoi</b>.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Versionner le code et collaborer proprement.</li><li>Alimenter une chaîne CI/CD.</li></ul></div></div></div><div class="flow"><div class="step"><b>01</b><small>modèle, commandes</small></div><div class="step"><b>02</b><small>branches, fusion</small></div><div class="step"><b>03</b><small>collaboration</small></div></div>
+git push -u origin main           <span class="c"># envoie la branche main</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Trois temps : <b>modifier</b>, <b>indexer</b> (<code>add</code>), <b>enregistrer</b> (<code>commit</code>). Le commit est <b>local</b> : rien n'est partagé tant qu'on n'a pas fait <code>push</code>. Chaque commit a un <b>hash</b> (identifiant) et un message qui dit <b>pourquoi</b>.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Versionner le code et collaborer proprement.</li><li>Alimenter une chaîne CI/CD.</li></ul></div></div></div><div class="kicker">Ensuite, le plan du cours</div>
+<div class="flow"><div class="step"><b>01</b><small>modèle, commandes</small></div><div class="step"><b>02</b><small>branches, fusion</small></div><div class="step"><b>03</b><small>collaboration</small></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/git.svg" alt="Logo Git"></div>
@@ -113,10 +115,10 @@ git push -u origin main           <span class="c"># envoie la branche main</span
 <h2>Commits, zones et historique</h2>
 <div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">Un commit = un instantané</span><p>Un commit enregistre l'<b>état complet</b> des fichiers suivis (pas seulement la différence), un <b>auteur</b>, une <b>date</b>, un <b>message</b> et un <b>parent</b>. Son identifiant est un <b>hash</b> (SHA-1, 40 caractères hexadécimaux) calculé à partir du contenu : modifier l'historique change les hash.</p></div><div class="card"><span class="lab">Les états d'un fichier</span><ul><li><b>non suivi</b> (untracked) → <code>git add</code> → <b>indexé</b> (staged) → <code>git commit</code> → <b>validé</b> (committed).</li><li><b>modifié</b> (modified) : suivi mais changé depuis le dernier commit.</li><li><code>.gitignore</code> : motifs de fichiers jamais suivis (<code>.env</code>, <code><i>pycache</i>/</code>, <code>*.log</code>).</li></ul></div><div class="analogy"><b>Analogie —</b> un photographe : on arrange la scène (index), on déclenche (commit), la photo est datée et numérotée dans l'album.</div></div><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>git status                 <span class="c"># état des fichiers</span>
 git diff                   <span class="c"># changements non indexés</span>
-git diff <span class="c">--staged          # changements indexés</span>
+git diff --staged          <span class="c"># changements indexés</span>
 git add -p                 <span class="c"># indexer morceau par morceau</span>
 git commit -m "Corrige le calcul de la TVA"
-git log <span class="c">--oneline --graph  # historique en arbre</span>
+git log --oneline --graph  <span class="c"># historique en arbre</span>
 git show a1b2c3d           <span class="c"># détail d'un commit</span></code></pre></div></div>
 </section>
 <section class="slide" data-ch="01" data-v="c">
@@ -266,9 +268,9 @@ git push -u origin fix/doublons        <span class="c"># publier</span>
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/git-quiz.js?v=1795255982"></script>
-<script src="data/git-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/git-quiz.js?v=1796314487"></script>
+<script src="data/git-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="secu-applis" data-title="Sécurité des applications &amp; protocoles">
 <div id="app" data-theme="papier">
@@ -72,8 +72,9 @@
 </svg></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · Exemple à lire</div>
 <h2>Premier contact : le même code, vulnérable puis corrigé</h2>
+<p class="lead"><b>Pas besoin de l'exécuter —</b> la même recherche de client écrite deux fois, avant et après correction. Compare les deux lignes <code>cur.execute</code> : c'est la seule différence qui compte.</p>
 <div class="grid g2"><div class="code"><div class="codeh"><span>python · avant / après</span><button class="cpy" type="button">Copier</button></div><pre><code><span class="c"># VULNÉRABLE : concaténation -&gt; injection SQL</span>
 cur.execute("SELECT * FROM clients WHERE nom = '" + nom + "'")
 
@@ -82,7 +83,8 @@ cur.execute("SELECT * FROM clients WHERE nom = %s", (nom,))
 
 <span class="c"># validation en liste blanche, côté serveur</span>
 if not re.fullmatch(r"[A-Za-zÀ-ÿ' -]{1,60}", nom):
-    raise ValueError("nom invalide")</code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>La requête <b>paramétrée</b> envoie la structure et les valeurs <b>séparément</b> au moteur SQL : la saisie ne peut plus changer le sens. La <b>validation</b> est un <b>second</b> rempart (défense en profondeur), pas le premier.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Développer en appliquant les pratiques de sécurité.</li><li>Protéger les données, les API et les flux.</li></ul></div></div></div><div class="flow"><div class="step"><b>01</b><small>coder sûr</small></div><div class="step"><b>02</b><small>erreurs, dépendances, revue</small></div><div class="step"><b>03</b><small>API, données, pipelines</small></div><div class="step"><b>04</b><small>réseau, DevSecOps, maturité</small></div></div>
+    raise ValueError("nom invalide")</code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>La requête <b>paramétrée</b> envoie la structure et les valeurs <b>séparément</b> au moteur SQL : la saisie ne peut plus changer le sens. La <b>validation</b> est un <b>second</b> rempart (défense en profondeur), pas le premier.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Développer en appliquant les pratiques de sécurité.</li><li>Protéger les données, les API et les flux.</li></ul></div></div></div><div class="kicker">Ensuite, le plan du cours</div>
+<div class="flow"><div class="step"><b>01</b><small>coder sûr</small></div><div class="step"><b>02</b><small>erreurs, dépendances, revue</small></div><div class="step"><b>03</b><small>API, données, pipelines</small></div><div class="step"><b>04</b><small>réseau, DevSecOps, maturité</small></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/owasp.svg" alt="Logo Sécurité des applications &amp; protocoles"></div>
@@ -298,9 +300,9 @@ except Exception:
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/secu-applis-quiz.js?v=1795255982"></script>
-<script src="data/secu-applis-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/secu-applis-quiz.js?v=1796314487"></script>
+<script src="data/secu-applis-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

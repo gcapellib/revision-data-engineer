@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="secu-crypto" data-title="Sécurité : cryptographie">
 <div id="app" data-theme="papier">
@@ -72,8 +72,9 @@
 </svg></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · À refaire sur ta machine</div>
 <h2>Premier contact : chiffrer, hacher, signer</h2>
+<p class="lead"><b>À faire —</b> installe <code>pip install cryptography</code>, puis exécute les lignes une par une dans un terminal Python. Chaque commentaire dit ce que fait la ligne ou ce qu'elle renvoie.</p>
 <div class="grid g2"><div class="code"><div class="codeh"><span>python · cryptography</span><button class="cpy" type="button">Copier</button></div><pre><code>from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 import os, hashlib
 
@@ -82,7 +83,8 @@ nonce = os.urandom(12)                         <span class="c"># unique pour CHA
 c     = AESGCM(cle).encrypt(nonce, b"salaire=4200", b"id=42")   <span class="c"># chiffre ET authentifie</span>
 AESGCM(cle).decrypt(nonce, c, b"id=42")        <span class="c"># ok ; modifie un octet -&gt; exception</span>
 
-hashlib.sha256(b"salaire=4200").hexdigest()    <span class="c"># empreinte fixe 256 bits, sens unique</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p><b>AES-GCM</b> chiffre <b>et</b> authentifie (AEAD) : toute modification est détectée. Le <b>nonce</b> doit être <b>unique</b> par message avec une même clé. Le <b>hachage</b> ne chiffre pas : il produit une <b>empreinte</b> non réversible.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Protéger les données (chiffrement, clés, secrets).</li><li>Sécuriser les échanges et les environnements.</li></ul></div></div></div><div class="flow"><div class="step"><b>01</b><small>services, chiffrement</small></div><div class="step"><b>02</b><small>hachage, MAC, signature</small></div><div class="step"><b>03</b><small>aléa, clés, erreurs</small></div><div class="step"><b>04</b><small>TLS, PKI</small></div><div class="step"><b>05</b><small>données, secrets</small></div></div>
+hashlib.sha256(b"salaire=4200").hexdigest()    <span class="c"># empreinte fixe 256 bits, sens unique</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p><b>AES-GCM</b> chiffre <b>et</b> authentifie (AEAD) : toute modification est détectée. Le <b>nonce</b> doit être <b>unique</b> par message avec une même clé. Le <b>hachage</b> ne chiffre pas : il produit une <b>empreinte</b> non réversible.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Protéger les données (chiffrement, clés, secrets).</li><li>Sécuriser les échanges et les environnements.</li></ul></div></div></div><div class="kicker">Ensuite, le plan du cours</div>
+<div class="flow"><div class="step"><b>01</b><small>services, chiffrement</small></div><div class="step"><b>02</b><small>hachage, MAC, signature</small></div><div class="step"><b>03</b><small>aléa, clés, erreurs</small></div><div class="step"><b>04</b><small>TLS, PKI</small></div><div class="step"><b>05</b><small>données, secrets</small></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/owasp.svg" alt="Logo Sécurité : cryptographie"></div>
@@ -333,7 +335,7 @@ random.randint(0, 9)                   <span class="c"># PRNG de simulation : JA
 ENV DB_PASSWORD=azerty            <span class="c"># lisible dans les couches de l'image</span>
 <span class="c"># MIEUX : injecté à l'exécution depuis un coffre</span>
 docker run -e DB_PASSWORD_FILE=/run/secrets/db_pwd ...
-gitleaks detect <span class="c">--source .        # recherche des secrets dans le dépôt et l'historique</span></code></pre></div><div class="card"><span class="lab">Identités plutôt que secrets</span><p>Quand c'est possible, <b>supprimer</b> le secret : identités gérées, jetons éphémères (<a href="securite.html">identité des pipelines</a>). Un secret qui n'existe pas ne peut pas fuiter.</p></div></div></div>
+gitleaks detect --source .        <span class="c"># recherche des secrets dans le dépôt et l'historique</span></code></pre></div><div class="card"><span class="lab">Identités plutôt que secrets</span><p>Quand c'est possible, <b>supprimer</b> le secret : identités gérées, jetons éphémères (<a href="securite.html">identité des pipelines</a>). Un secret qui n'existe pas ne peut pas fuiter.</p></div></div></div>
 </section>
 <section class="slide" data-ch="05" data-v="c">
 <div class="kicker">Chapitre 05 · Données au repos, en transit et secrets</div>
@@ -391,9 +393,9 @@ gitleaks detect <span class="c">--source .        # recherche des secrets dans l
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/secu-crypto-quiz.js?v=1795255982"></script>
-<script src="data/secu-crypto-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/secu-crypto-quiz.js?v=1796314487"></script>
+<script src="data/secu-crypto-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

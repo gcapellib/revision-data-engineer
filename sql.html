@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="sql" data-title="SQL, des bases à l&#x27;IA">
 <div id="app" data-theme="papier">
@@ -104,8 +104,9 @@
 </section>
 
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · Exemple à lire</div>
 <h2>Premier contact : une requête, un résultat</h2>
+<p class="lead"><b>Pas besoin de l'exécuter —</b> sur la base de la boulangerie du cours (tables client, commande, ligne_commande, produit). Lis chaque ligne avec son commentaire, puis le tableau du résultat.</p>
 <div class="grid g2">
   <div class="code"><div class="codeh"><span>SQL · les 3 meilleurs clients de la boulangerie</span><button class="cpy" type="button">Copier</button></div><pre><code><span class="kw">SELECT</span>   c.nom, <span class="kw">SUM</span>(l.qte * p.prix) <span class="kw">AS</span> total   <span class="c">-- ce que je veux voir</span>
 <span class="kw">FROM</span>     client c                                  <span class="c">-- d'où viennent les données</span>
@@ -710,9 +711,9 @@ moyenne <span class="kw">AS</span> (<span class="kw">SELECT AVG</span>(ca) <span
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/sql-quiz.js?v=1795255982"></script>
-<script src="data/sql-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/sql-quiz.js?v=1796314487"></script>
+<script src="data/sql-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

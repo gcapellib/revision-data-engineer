@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="elk" data-title="ELK (Elasticsearch, Logstash, Kibana)">
 <div id="app" data-theme="papier">
@@ -72,8 +72,9 @@
 </svg></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · À refaire sur ta machine</div>
 <h2>Premier contact : indexer et chercher avec l'API REST</h2>
+<p class="lead"><b>À faire —</b> Elasticsearch doit tourner (conteneur du cours) ; colle les requêtes une par une dans Kibana › Dev Tools. Les lignes <code># -&gt;</code> montrent la réponse que tu dois obtenir.</p>
 <div class="grid g2"><div class="code"><div class="codeh"><span>http · Elasticsearch</span><button class="cpy" type="button">Copier</button></div><pre><code>PUT offres/_doc/1
 { "titre": "Développeur Python", "ville": "Lyon", "salaire": 45000 }
 
@@ -82,7 +83,8 @@ GET offres/_search
 <span class="c"># -&gt; hits.total = 1, _score = 1.7  (pertinence BM25)</span>
 GET offres/_search
 { "size": 0, "aggs": { "par_ville": { "terms": { "field": "ville.keyword" } } } }
-<span class="c"># -&gt; [{ "key": "Lyon", "doc_count": 1 }]</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Tout passe par <b>HTTP + JSON</b> : un client suffit (curl, Kibana Dev Tools, Python). <code>match</code> <b>analyse</b> le texte et classe par <b>score</b> ; <code>terms</code> <b>agrège</b>. Le champ <code>ville.keyword</code> sert aux <b>agrégations exactes</b>.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Choisir un moteur adapté à l'usage (recherche, logs).</li><li>Alimenter et exploiter une base de recherche.</li></ul></div></div></div><div class="flow"><div class="step"><b>01</b><small>modèle, cluster</small></div><div class="step"><b>02</b><small>indexation, mapping</small></div><div class="step"><b>03</b><small>recherche, agrégations</small></div><div class="step"><b>04</b><small>Kibana, Logstash</small></div></div>
+<span class="c"># -&gt; [{ "key": "Lyon", "doc_count": 1 }]</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Tout passe par <b>HTTP + JSON</b> : un client suffit (curl, Kibana Dev Tools, Python). <code>match</code> <b>analyse</b> le texte et classe par <b>score</b> ; <code>terms</code> <b>agrège</b>. Le champ <code>ville.keyword</code> sert aux <b>agrégations exactes</b>.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Choisir un moteur adapté à l'usage (recherche, logs).</li><li>Alimenter et exploiter une base de recherche.</li></ul></div></div></div><div class="kicker">Ensuite, le plan du cours</div>
+<div class="flow"><div class="step"><b>01</b><small>modèle, cluster</small></div><div class="step"><b>02</b><small>indexation, mapping</small></div><div class="step"><b>03</b><small>recherche, agrégations</small></div><div class="step"><b>04</b><small>Kibana, Logstash</small></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/elastic.svg" alt="Logo ELK (Elasticsearch, Logstash, Kibana)"></div>
@@ -318,9 +320,9 @@ output { elasticsearch { hosts =&gt; ["http:<span class="c">//es:9200"] index =&
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/elk-quiz.js?v=1795255982"></script>
-<script src="data/elk-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/elk-quiz.js?v=1796314487"></script>
+<script src="data/elk-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

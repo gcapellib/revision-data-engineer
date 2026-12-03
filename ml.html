@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="ml" data-title="Machine Learning">
 <div id="app" data-theme="papier">
@@ -99,8 +99,9 @@
 </section>
 
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · À refaire sur ta machine</div>
 <h2>Premier contact : entraîner et évaluer un modèle</h2>
+<p class="lead"><b>À faire —</b> installe <code>pip install scikit-learn</code> ; le jeu de données est inclus. Lance le script : il affiche un seul nombre, le score F1 (dernière ligne).</p>
 <div class="grid g2">
   <div class="code"><div class="codeh"><span>python · scikit-learn</span><button class="cpy" type="button">Copier</button></div><pre><code><span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_breast_cancer
 <span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
@@ -115,12 +116,13 @@ model = RandomForestClassifier(random_state=42)
 model.fit(X_tr, y_tr)                  <span class="c"># apprendre sur l'entraînement</span>
 pred = model.predict(X_te)             <span class="c"># prédire des cas jamais vus</span>
 print(f1_score(y_te, pred))
-<span class="c"># 0.965</span></code></pre></div>
+<span class="c"># affiche : 0.965</span></code></pre></div>
   <div style="display:grid;gap:1.1vh">
     <div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Toute l'API scikit-learn tient en deux verbes : <code>fit</code> (apprendre) et <code>predict</code> (prédire). Le score est calculé sur le <b>jeu de test</b>, mis de côté avant l'apprentissage : c'est lui qui mesure la <b>généralisation</b>. Le même code fonctionne avec une vingtaine d'algorithmes différents.</p></div>
     <div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Concevoir et entraîner des modèles adaptés au problème.</li><li>Évaluer, interpréter et restituer les résultats.</li><li>Préparer les données de façon reproductible.</li></ul></div>
   </div>
 </div>
+<div class="kicker">Ensuite, le plan du cours</div>
 <div class="flow">
   <div class="step"><b>01</b><small>fondamentaux, méthode</small></div>
   <div class="step"><b>02</b><small>préparer, pipeline, validation</small></div>
@@ -743,9 +745,9 @@ modele = joblib.load(<span class="s">"modele_v3.joblib"</span>)
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/ml-quiz.js?v=1795255982"></script>
-<script src="data/ml-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/ml-quiz.js?v=1796314487"></script>
+<script src="data/ml-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

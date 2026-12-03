@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="python" data-title="Python (impératif &amp; POO)">
 <div id="app" data-theme="papier">
@@ -72,8 +72,9 @@
 </svg></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · À refaire sur ta machine</div>
 <h2>Premier contact : lire, calculer, afficher</h2>
+<p class="lead"><b>À faire —</b> colle le code dans un fichier <code>notes.py</code> et lance <code>python notes.py</code>. Les lignes après « # affiche : » montrent ce que tu dois obtenir.</p>
 <div class="grid g2"><div class="code"><div class="codeh"><span>python</span><button class="cpy" type="button">Copier</button></div><pre><code>notes = [12, 15.5, 9, 18]                 <span class="c"># liste (mutable)</span>
 moyenne = sum(notes) / len(notes)         <span class="c"># fonctions natives</span>
 print(f"Moyenne : {moyenne:.2f}")         <span class="c"># f-string</span>
@@ -81,8 +82,10 @@ eleves = {"Ana": 15.5, "Bob": 9}          <span class="c"># dictionnaire</span>
 for nom, n in eleves.items():
     if n &gt;= 10:
         print(nom, "admis")
+<span class="c"># affiche :</span>
 <span class="c"># Moyenne : 13.62</span>
-<span class="c"># Ana admis</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Pas de point-virgule ni d'accolades : l'<b>indentation</b> délimite les blocs. Le type vient de la valeur (<b>typage dynamique</b>). <code>f"…{x:.2f}"</code> formate. Les structures de base : <b>liste, tuple, dictionnaire, ensemble</b>.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Développer des traitements fiables et maintenables.</li><li>Structurer le code (modules, classes, tests).</li></ul></div></div></div><div class="flow"><div class="step"><b>01</b><small>socle impératif</small></div><div class="step"><b>02</b><small>programmation objet</small></div><div class="step"><b>03</b><small>exceptions, fichiers</small></div><div class="step"><b>04</b><small>Python professionnel</small></div></div>
+<span class="c"># Ana admis</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Pas de point-virgule ni d'accolades : l'<b>indentation</b> délimite les blocs. Le type vient de la valeur (<b>typage dynamique</b>). <code>f"…{x:.2f}"</code> formate. Les structures de base : <b>liste, tuple, dictionnaire, ensemble</b>.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Développer des traitements fiables et maintenables.</li><li>Structurer le code (modules, classes, tests).</li></ul></div></div></div><div class="kicker">Ensuite, le plan du cours</div>
+<div class="flow"><div class="step"><b>01</b><small>socle impératif</small></div><div class="step"><b>02</b><small>programmation objet</small></div><div class="step"><b>03</b><small>exceptions, fichiers</small></div><div class="step"><b>04</b><small>Python professionnel</small></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/python.svg" alt="Logo Python (impératif &amp; POO)"></div>
@@ -389,7 +392,7 @@ def test_liste_vide():
 <span class="c"># pytest -q   (découvre test_*.py)</span></code></pre></div><div class="code"><div class="codeh"><span>python · argparse</span><button class="cpy" type="button">Copier</button></div><pre><code>import argparse
 p = argparse.ArgumentParser(description="Nettoie un CSV")
 p.add_argument("fichier")                      <span class="c"># positionnel</span>
-p.add_argument("<span class="c">--sep", default=";")            # option</span>
+p.add_argument("--sep", default=";")            <span class="c"># option</span>
 args = p.parse_args()                           <span class="c"># python nettoie.py data.csv --sep ,</span></code></pre></div></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Structurer un projet</span><ul><li>Un module = un fichier ; un <b>package</b> = un dossier avec <code><i>init</i>.py</code>.</li><li><code>pyproject.toml</code> décrit le projet et ses dépendances ; <b>venv</b> isole.</li><li><code>if <i>name</i> == "<i>main</i>":</code> : code exécuté seulement en lançant le fichier.</li></ul></div><div class="card"><span class="lab">Design patterns (exemples)</span><ul><li><b>Singleton</b> : une seule instance (connexion, configuration).</li><li><b>State</b> : le comportement change selon l'état interne (lecteur audio : lecture, pause, arrêt).</li><li>Un pattern est une <b>solution reconnue</b> à un problème de conception récurrent.</li></ul></div></div></div>
 </section>
 <section class="slide" data-ch="04" data-v="c">
@@ -463,9 +466,9 @@ bool(motif.match("AB123"))                <span class="c"># True</span></code></
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/python-quiz.js?v=1795255982"></script>
-<script src="data/python-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/python-quiz.js?v=1796314487"></script>
+<script src="data/python-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

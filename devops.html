@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="devops" data-title="DevOps &amp; déploiement">
 <div id="app" data-theme="papier">
@@ -72,8 +72,9 @@
 </svg></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · Exemple à lire</div>
 <h2>Premier contact : un pipeline CI en 12 lignes</h2>
+<p class="lead"><b>Pas besoin de l'exécuter —</b> ce fichier se place dans <code>.github/workflows/ci.yml</code> d'un dépôt GitHub et s'exécute tout seul à chaque push. Lis-le de haut en bas : <b>quand</b> il se lance, <b>sur quelle machine</b>, <b>quelles étapes</b>.</p>
 <div class="grid g2"><div class="code"><div class="codeh"><span>yaml · GitHub Actions</span><button class="cpy" type="button">Copier</button></div><pre><code>name: ci
 on: [push]                       <span class="c"># à chaque push</span>
 jobs:
@@ -85,7 +86,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - run: pytest                <span class="c"># le push échoue si un test échoue</span>
-<span class="c"># résultat : pastille verte ou rouge sur chaque commit</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Le pipeline est un <b>fichier versionné</b> avec le code. Chaque <code>push</code> déclenche <b>build et tests</b> : l'erreur est vue en minutes, pas en production. C'est l'<b>intégration continue</b> (CI).</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Automatiser la chaîne de livraison.</li><li>Déployer et surveiller une application.</li></ul></div></div></div><div class="flow"><div class="step"><b>01</b><small>culture, CALMS</small></div><div class="step"><b>02</b><small>CI/CD, IaC</small></div><div class="step"><b>03</b><small>Lean, DORA</small></div><div class="step"><b>04</b><small>DevSecOps, Agile, data</small></div></div>
+<span class="c"># résultat : pastille verte ou rouge sur chaque commit</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Le pipeline est un <b>fichier versionné</b> avec le code. Chaque <code>push</code> déclenche <b>build et tests</b> : l'erreur est vue en minutes, pas en production. C'est l'<b>intégration continue</b> (CI).</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Automatiser la chaîne de livraison.</li><li>Déployer et surveiller une application.</li></ul></div></div></div><div class="kicker">Ensuite, le plan du cours</div>
+<div class="flow"><div class="step"><b>01</b><small>culture, CALMS</small></div><div class="step"><b>02</b><small>CI/CD, IaC</small></div><div class="step"><b>03</b><small>Lean, DORA</small></div><div class="step"><b>04</b><small>DevSecOps, Agile, data</small></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/jenkins.svg" alt="Logo DevOps &amp; déploiement"></div>
@@ -298,9 +300,9 @@ Efficacité du flux = 2 / 15 ≈ 13 %</code></pre></div><div class="card"><span 
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/devops-quiz.js?v=1795255982"></script>
-<script src="data/devops-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/devops-quiz.js?v=1796314487"></script>
+<script src="data/devops-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

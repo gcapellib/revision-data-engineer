@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="intro-data" data-title="Big Data : architectures &amp; cloud">
 <div id="app" data-theme="papier">
@@ -104,8 +104,9 @@
 </section>
 
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · Exemple à lire</div>
 <h2>Premier contact : la même question, trois architectures</h2>
+<p class="lead"><b>Pas besoin de l'exécuter —</b> trois besoins réels, un par ligne. Lis le besoin et ses contraintes, devine l'architecture, puis vérifie dans la dernière colonne.</p>
 <table class="cmp md"><tr><th>Besoin</th><th>Volume · vitesse · variété</th><th>Architecture adaptée</th></tr>
   <tr><td>Comptabilité d'une PME</td><td>quelques Go · quotidien · tables</td><td><b>Une base relationnelle</b> (PostgreSQL) — pas de Big Data</td></tr>
   <tr><td>Ventes de 800 magasins + météo</td><td>To · nuit · fichiers et API</td><td><b>Data lake</b> en couches + Spark en batch + entrepôt pour la BI</td></tr>
@@ -114,6 +115,7 @@
   <div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>On ne choisit pas une technologie parce qu'elle est à la mode : on part des <b>contraintes</b> (les V) et du <b>besoin métier</b> (latence acceptable, cohérence exigée, coût). La première réponse d'un bon Data Engineer est souvent : « une base relationnelle suffit ».</p></div>
   <div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Analyser un besoin et justifier une architecture Big Data.</li><li>Choisir le bon modèle de stockage (relationnel, NoSQL, lac, entrepôt).</li><li>Situer l'architecture dans le SI (cloud, sécurité, coûts).</li></ul></div>
 </div>
+<div class="kicker">Ensuite, le plan du cours</div>
 <div class="flow">
   <div class="step"><b>01</b><small>Big Data, 5V, métiers</small></div>
   <div class="step"><b>02</b><small>NoSQL, ACID/BASE, CAP</small></div>
@@ -671,9 +673,9 @@
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/intro-data-quiz.js?v=1795255982"></script>
-<script src="data/intro-data-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/intro-data-quiz.js?v=1796314487"></script>
+<script src="data/intro-data-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

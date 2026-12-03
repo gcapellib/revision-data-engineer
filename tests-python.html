@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="tests-python" data-title="Tests unitaires (Python)">
 <div id="app" data-theme="papier">
@@ -70,8 +70,9 @@
 <div class="flow"><div class="step"><b>1990s</b><small><b>Kent Beck</b> (SUnit), puis <b>JUnit</b> (avec Erich Gamma, 1997) : le modèle xUnit</small></div><div class="step"><b>2001</b><small><b>PyUnit</b> devient le module standard <code>unittest</code> de Python</small></div><div class="step"><b>2004 · 2010</b><small><b>py.test</b> (Holger Krekel) devient <b>pytest</b> : assertions simples, fixtures</small></div><div class="step"><b>2009</b><small><b>Pyramide des tests</b> (Mike Cohn) ; <b>TDD</b> popularisé par Beck</small></div><div class="step"><b>Aujourd'hui</b><small>pytest + <b>Hypothesis</b>, <b>CI</b> à chaque commit, couverture mesurée</small></div></div><div class="grid g2"><div class="card"><span class="lab">Qui l'utilise, pour quoi</span><ul><li>Tout projet Python sérieux : bibliothèques, API, scripts d'ingestion.</li><li><b>Data Engineers</b> : transformations pandas ou PySpark, <b>DAG</b> Airflow, règles de qualité.</li><li><b>Intégration continue</b> : un commit qui casse un test est bloqué (<a href="devops.html">DevOps</a>).</li></ul></div><div class="sch free"><span class="cap">La pyramide des tests</span><svg class="dg" viewBox="0 0 470 150" role="img" aria-label="Pyramide : beaucoup de tests unitaires à la base, moins de tests d&#x27;intégration, très peu de tests de bout en bout"><rect class="b f3" x="150" y="10" width="170" height="34" rx="8"/><text class="t tc" x="235.0" y="25.0">E2E</text><text class="s tc" x="235.0" y="40.0">peu, lents, fragiles</text><rect class="b f1" x="100" y="55" width="270" height="34" rx="8"/><text class="t tc" x="235.0" y="70.0">Intégration</text><text class="s tc" x="235.0" y="85.0">quelques-uns, plusieurs briques</text><rect class="b ok" x="40" y="100" width="390" height="34" rx="8"/><text class="t tc" x="235.0" y="115.0">Unitaires</text><text class="s tc" x="235.0" y="130.0">nombreux, rapides, isolés</text></svg></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · À refaire sur ta machine</div>
 <h2>Premier contact : une fonction et ses trois tests</h2>
+<p class="lead"><b>À faire —</b> crée les deux fichiers <code>prix.py</code> et <code>test_prix.py</code> dans un même dossier, installe <code>pip install pytest</code>, puis lance <code>pytest -q</code>. La dernière ligne montre le résultat attendu.</p>
 <div class="grid g2"><div class="code"><div class="codeh"><span>python · pytest</span><button class="cpy" type="button">Copier</button></div><pre><code><span class="c"># prix.py</span>
 def prix_ttc(ht, taux=0.20):
     if ht &lt; 0:
@@ -91,7 +92,8 @@ def test_taux_reduit():
 def test_prix_negatif_refuse():
     with pytest.raises(ValueError):
         prix_ttc(-1)
-<span class="c"># pytest -q   -&gt;   3 passed in 0.02s</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Un test est une <b>fonction <code>test_…</code></b> qui utilise un simple <b><code>assert</code></b> : pytest en explique l'échec (valeur attendue, valeur obtenue). On teste le <b>cas nominal</b>, un <b>cas limite</b> et un <b>cas d'erreur</b>.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Écrire des tests <b>isolés, rapides et lisibles</b>.</li><li>Justifier <b>ce qu'on teste</b> et <b>ce qu'on remplace</b> par un double.</li></ul></div></div></div><div class="flow"><div class="step"><b>01</b><small>pyramide, pytest</small></div><div class="step"><b>02</b><small>fixtures, mocks</small></div><div class="step"><b>03</b><small>tests de données</small></div><div class="step"><b>04</b><small>couverture, TDD, CI</small></div></div>
+<span class="c"># pytest -q   -&gt;   3 passed in 0.02s</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Un test est une <b>fonction <code>test_…</code></b> qui utilise un simple <b><code>assert</code></b> : pytest en explique l'échec (valeur attendue, valeur obtenue). On teste le <b>cas nominal</b>, un <b>cas limite</b> et un <b>cas d'erreur</b>.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Écrire des tests <b>isolés, rapides et lisibles</b>.</li><li>Justifier <b>ce qu'on teste</b> et <b>ce qu'on remplace</b> par un double.</li></ul></div></div></div><div class="kicker">Ensuite, le plan du cours</div>
+<div class="flow"><div class="step"><b>01</b><small>pyramide, pytest</small></div><div class="step"><b>02</b><small>fixtures, mocks</small></div><div class="step"><b>03</b><small>tests de données</small></div><div class="step"><b>04</b><small>couverture, TDD, CI</small></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/python.svg" alt="Logo Tests unitaires (Python)"></div>
@@ -283,10 +285,10 @@ def test_tri_conserve_les_elements(xs):
 <div class="kicker">Chapitre 04 · Qualité continue : couverture, TDD et CI</div>
 <div class="pqrow"><span class="pq why2">① Pourquoi</span> <span class="pq">② Quoi</span></div>
 <h2>Couverture de code et TDD</h2>
-<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">La couverture</span><p>La <b>couverture</b> (<code>pytest-cov</code>) mesure la <b>part du code exécutée</b> par les tests : lignes, et <b>branches</b> (<code>--cov-branch</code>) pour les <code>if</code>. Elle sert à <b>repérer le code non testé</b>.</p></div><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>pytest <span class="c">--cov=monpaquet --cov-branch --cov-report=term-missing</span>
+<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">La couverture</span><p>La <b>couverture</b> (<code>pytest-cov</code>) mesure la <b>part du code exécutée</b> par les tests : lignes, et <b>branches</b> (<code>--cov-branch</code>) pour les <code>if</code>. Elle sert à <b>repérer le code non testé</b>.</p></div><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>pytest --cov=monpaquet --cov-branch --cov-report=term-missing
 <span class="c"># Name            Stmts  Miss Branch BrPart  Cover   Missing</span>
 <span class="c"># prix.py            12     2      4      1    83%   18-19</span>
-pytest <span class="c">--cov=monpaquet --cov-fail-under=80      # échoue si &lt; 80 %</span></code></pre></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p><b>Couverture ≠ qualité</b> : un test sans assertion couvre des lignes sans rien vérifier. Un seuil raisonnable (70-85 %) sert de <b>garde-fou</b>, pas d'objectif en soi.</p></div></div></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">TDD : Red, Green, Refactor</span><ul><li><b>Red</b> : écrire <b>d'abord</b> un test qui échoue (il exprime le comportement voulu).</li><li><b>Green</b> : écrire le <b>code minimal</b> qui le fait passer.</li><li><b>Refactor</b> : <b>améliorer</b> le code, <b>tests au vert</b> en filet de sécurité.</li><li>Atouts : conception <b>testable</b>, code plus simple, <b>specification vivante</b>. Limite : demande de la discipline.</li></ul></div><div class="card"><span class="lab">Autres techniques</span><ul><li><b>Test de mutation</b> (<code>mutmut</code>) : on <b>modifie</b> légèrement le code ; si <b>aucun test n'échoue</b>, les tests sont faibles.</li><li><b>Tests de non-régression</b> : un test par bug corrigé.</li><li><b>Snapshot / golden files</b> : comparer une sortie à une référence validée.</li></ul></div></div></div>
+pytest --cov=monpaquet --cov-fail-under=80      <span class="c"># échoue si &lt; 80 %</span></code></pre></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p><b>Couverture ≠ qualité</b> : un test sans assertion couvre des lignes sans rien vérifier. Un seuil raisonnable (70-85 %) sert de <b>garde-fou</b>, pas d'objectif en soi.</p></div></div></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">TDD : Red, Green, Refactor</span><ul><li><b>Red</b> : écrire <b>d'abord</b> un test qui échoue (il exprime le comportement voulu).</li><li><b>Green</b> : écrire le <b>code minimal</b> qui le fait passer.</li><li><b>Refactor</b> : <b>améliorer</b> le code, <b>tests au vert</b> en filet de sécurité.</li><li>Atouts : conception <b>testable</b>, code plus simple, <b>specification vivante</b>. Limite : demande de la discipline.</li></ul></div><div class="card"><span class="lab">Autres techniques</span><ul><li><b>Test de mutation</b> (<code>mutmut</code>) : on <b>modifie</b> légèrement le code ; si <b>aucun test n'échoue</b>, les tests sont faibles.</li><li><b>Tests de non-régression</b> : un test par bug corrigé.</li><li><b>Snapshot / golden files</b> : comparer une sortie à une référence validée.</li></ul></div></div></div>
 </section>
 <section class="slide" data-ch="04" data-v="c">
 <div class="kicker">Chapitre 04 · Qualité continue : couverture, TDD et CI</div>
@@ -303,7 +305,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "${{ matrix.python }}" }
       - run: pip install -r requirements.txt pytest pytest-cov
-      - run: pytest <span class="c">--cov=monpaquet --cov-fail-under=80</span></code></pre></div></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Organiser les tests</span><ul><li>Un dossier <b><code>tests/</code></b> qui <b>reflète</b> le paquet ; <b>un fichier de test par module</b>.</li><li><b>Noms explicites</b> : <code>test_prix_negatif_leve_valueerror</code>.</li><li><b>Séparer</b> unitaires (rapides, à chaque commit) et intégration (plus lents, marqueur <code>slow</code>).</li><li><b>Tests flaky</b> (qui échouent au hasard) : à <b>corriger ou isoler immédiatement</b>, sinon on ne croit plus la suite.</li></ul></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p>Tester une <b>API FastAPI</b> avec <code>TestClient</code> et une base jetable : voir <a href="api-python.html">API Python</a>. Tester la <b>sécurité</b> : <a href="secu-applis.html">tests de sécurité</a>.</p></div></div></div></div>
+      - run: pytest --cov=monpaquet --cov-fail-under=80</code></pre></div></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Organiser les tests</span><ul><li>Un dossier <b><code>tests/</code></b> qui <b>reflète</b> le paquet ; <b>un fichier de test par module</b>.</li><li><b>Noms explicites</b> : <code>test_prix_negatif_leve_valueerror</code>.</li><li><b>Séparer</b> unitaires (rapides, à chaque commit) et intégration (plus lents, marqueur <code>slow</code>).</li><li><b>Tests flaky</b> (qui échouent au hasard) : à <b>corriger ou isoler immédiatement</b>, sinon on ne croit plus la suite.</li></ul></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p>Tester une <b>API FastAPI</b> avec <code>TestClient</code> et une base jetable : voir <a href="api-python.html">API Python</a>. Tester la <b>sécurité</b> : <a href="secu-applis.html">tests de sécurité</a>.</p></div></div></div></div>
 </section>
 <section class="slide" data-ch="04" data-v="c">
 <div class="kicker">Chapitre 04 · Qualité continue : couverture, TDD et CI</div>
@@ -361,9 +363,9 @@ jobs:
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/tests-python-quiz.js?v=1795255982"></script>
-<script src="data/tests-python-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/tests-python-quiz.js?v=1796314487"></script>
+<script src="data/tests-python-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

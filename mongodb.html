@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="mongodb" data-title="NoSQL : MongoDB &amp; Python">
 <div id="app" data-theme="papier">
@@ -104,8 +104,9 @@
 </section>
 
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · À refaire sur ta machine</div>
 <h2>Premier contact : insérer et retrouver un document</h2>
+<p class="lead"><b>À faire —</b> dans <code>mongosh</code> (conteneur du cours). Tape les commandes une par une ; les lignes <code>//</code> placées sous un <code>find</code> montrent ce qui s'affiche.</p>
 <div class="grid g2">
   <div class="code"><div class="codeh"><span>mongosh · conteneur du cours</span><button class="cpy" type="button">Copier</button></div><pre><code>use boutique                                  <span class="c">// la base est créée à la 1re écriture</span>
 db.produits.insertOne({
@@ -124,6 +125,7 @@ db.produits.find({ <span class="s">"avis.note"</span>: 5 }).count()   <span clas
     <div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Documentaire ou relationnel ? imbriquer ou référencer ?</li><li>Justifier le choix selon la <b>variété</b> et les accès.</li><li>Importer de façon fiable et idempotente.</li></ul></div>
   </div>
 </div>
+<div class="kicker">Ensuite, le plan du cours</div>
 <div class="flow">
   <div class="step"><b>01 · Documentaire</b><small>BSON, NoSQL, CAP</small></div>
   <div class="step"><b>02 · CRUD</b><small>mongosh, PyMongo, upsert</small></div>
@@ -542,9 +544,9 @@ plan = db.produits.find({<span class="s">"categorie"</span>: <span class="s">"pa
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/mongodb-quiz.js?v=1795255982"></script>
-<script src="data/mongodb-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/mongodb-quiz.js?v=1796314487"></script>
+<script src="data/mongodb-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

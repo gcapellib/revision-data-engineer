@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="docker" data-title="Docker">
 <div id="app" data-theme="papier">
@@ -72,14 +72,17 @@
 </svg></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · À refaire sur ta machine</div>
 <h2>Premier contact : lancer un serveur web en une commande</h2>
-<div class="grid g2"><div class="code"><div class="codeh"><span>shell · Docker</span><button class="cpy" type="button">Copier</button></div><pre><code>docker run -d <span class="c">--name web -p 8080:80 nginx   # -d : en arrière-plan</span>
-docker ps                                     <span class="c"># conteneurs en cours</span>
-docker logs web                               <span class="c"># sa sortie</span>
-docker stop web &amp;&amp; docker rm web              <span class="c"># arrêter, supprimer</span>
-<span class="c"># docker ps affiche : CONTAINER ID  IMAGE  STATUS  PORTS  NAMES</span>
-<span class="c">#   a3f1…  nginx  Up 5 seconds  0.0.0.0:8080-&gt;80/tcp  web</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Aucune installation de nginx : Docker <b>télécharge l'image</b> depuis Docker Hub si elle est absente, crée un <b>conteneur</b> et le lance. <code>-p 8080:80</code> relie le port 8080 de la machine au port 80 du conteneur. L'image ne change jamais ; le conteneur est jetable.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Mettre en place un environnement de déploiement reproductible.</li><li>Conteneuriser et livrer une application.</li></ul></div></div></div><div class="flow"><div class="step"><b>01</b><small>conteneurs, architecture</small></div><div class="step"><b>02</b><small>images, Dockerfile</small></div><div class="step"><b>03</b><small>volumes, réseaux</small></div><div class="step"><b>04</b><small>Compose, bonnes pratiques</small></div></div>
+<p class="lead"><b>Prérequis :</b> Docker installé (<code>docker --version</code> répond). Tape les commandes une par une dans un terminal : 5 minutes.</p>
+<ol class="steps two">
+<li><b>Lancer le serveur</b><br><code>docker run -d --name web -p 8080:80 nginx</code><br><small>Tu dois voir : « Unable to find image… Pulling… » la première fois (téléchargement), puis un identifiant (<code>a3f1c9…</code>). Grâce à <code>-d</code>, le terminal te rend la main.</small></li>
+<li><b>Vérifier qu'il tourne</b><br><code>docker ps</code><br><small>Tu dois voir une ligne : <code>nginx · Up 5 seconds · 0.0.0.0:8080-&gt;80/tcp · web</code>.</small></li>
+<li><b>Ouvrir le site</b> dans ton navigateur : <code>http://localhost:8080</code><br><small>Tu dois voir la page « Welcome to nginx! ». C'est le conteneur qui répond : tu n'as jamais installé nginx.</small></li>
+<li><b>Lire son journal</b><br><code>docker logs web</code><br><small>Tu dois voir une ligne <code>"GET / HTTP/1.1" 200</code> par visite de la page.</small></li>
+<li><b>Tout nettoyer</b><br><code>docker stop web</code> puis <code>docker rm web</code><br><small>Tu dois voir : <code>localhost:8080</code> ne répond plus. L'image reste (<code>docker images</code>) : relancer l'étape 1 prend une seconde.</small></li>
+</ol>
+<div class="grid g2"><div class="sch free"><span class="cap">Ce que veut dire -p 8080:80</span><svg class="dg" viewBox="0 0 460 96" role="img" aria-label="Le navigateur appelle le port 8080 de ta machine, Docker transmet au port 80 du conteneur nginx"><rect class="b f3" x="10" y="8" width="110" height="56" rx="8"/><text class="t tc" x="65" y="33">Navigateur</text><text class="s tc" x="65" y="50">localhost:8080</text><path class="e" d="M122 36 L158 36"/><rect class="b f2" x="160" y="8" width="130" height="56" rx="8"/><text class="t tc" x="225" y="33">Ta machine</text><text class="s tc" x="225" y="50">port 8080</text><path class="e" d="M292 36 L328 36"/><rect class="b ok" x="330" y="8" width="120" height="56" rx="8"/><text class="t tc" x="390" y="33">Conteneur nginx</text><text class="s tc" x="390" y="50">port 80</text><text class="s tc" x="230" y="86">à gauche du « : » ta machine, à droite le conteneur</text></svg></div><div class="card hl"><span class="lab">Ce que l'exercice montre</span><ul><li>Une seule commande a <b>téléchargé l'image</b>, <b>créé le conteneur</b> et l'a <b>lancé</b> : aucune installation de nginx.</li><li>Le conteneur est isolé : on n'y accède que par le <b>port publié</b> avec <code>-p</code>.</li><li>Le conteneur est <b>jetable</b>, l'image reste : c'est ce qui rend le déploiement reproductible, l'attente n° 1 du jury.</li></ul></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/docker.png" alt="Logo Docker"></div>
@@ -127,9 +130,9 @@ docker run nginx             <span class="c"># image -&gt; conteneur</span>
 <div class="kicker">Chapitre 01 · Conteneurs et architecture Docker</div>
 <div class="pqrow"><span class="pq how">③ Comment</span> <span class="pq ex">④ Exemple</span></div>
 <h2>Piloter un conteneur en ligne de commande</h2>
-<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>docker run -ti <span class="c">--name=test ubuntu bash   # interactif : -t terminal, -i entrée</span>
+<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>docker run -ti --name=test ubuntu bash   <span class="c"># interactif : -t terminal, -i entrée</span>
 <span class="c">#   exit : arrête le conteneur ; Ctrl+P puis Ctrl+Q : détache sans arrêter</span>
-docker run -d <span class="c">--name=web nginx           # détaché, en arrière-plan</span>
+docker run -d --name=web nginx           <span class="c"># détaché, en arrière-plan</span>
 docker ps            <span class="c"># conteneurs actifs      docker ps -a   # tous</span>
 docker stop web ; docker start web ; docker restart web
 docker exec -it web bash                 <span class="c"># NOUVEAU shell dans le conteneur</span>
@@ -137,8 +140,8 @@ docker attach web                        <span class="c"># se rattacher au proce
 docker logs -f web                       <span class="c"># sortie du processus</span>
 docker inspect -f "{{.NetworkSettings.IPAddress}}" web
 docker run -d -e MYSQL_ROOT_PASSWORD=pass mysql   <span class="c"># variable d'environnement</span>
-docker run <span class="c">--env-file=db.env mysql                # ... depuis un fichier</span>
-docker run <span class="c">--rm ubuntu echo "Backup terminé"      # supprimé à la fin</span>
+docker run --env-file=db.env mysql                <span class="c"># ... depuis un fichier</span>
+docker run --rm ubuntu echo "Backup terminé"      <span class="c"># supprimé à la fin</span>
 docker rm web ; docker container prune   <span class="c"># supprimer un ou tous les arrêtés</span></code></pre></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p><code>exec</code> ouvre un <b>nouveau processus</b> dans le conteneur ; <code>attach</code> se branche sur le <b>processus principal</b> : un <code>exit</code> après <code>attach</code> peut <b>arrêter</b> le conteneur.</p></div></div></div><div style="display:grid;gap:1.2vh"><table class="cmp md"><thead><tr><th>État</th><th>Signification</th></tr></thead><tbody><tr><td><b>running</b></td><td>le processus principal tourne</td></tr><tr><td><b>exited</b></td><td>il s'est terminé (normalement ou en erreur)</td></tr><tr><td><b>paused</b></td><td>suspendu (<code>docker pause</code>)</td></tr><tr><td><b>restarting</b></td><td>redémarré par la politique <code>--restart</code></td></tr></tbody></table><table class="cmp md"><thead><tr><th>Type</th><th>Cycle de vie</th><th>Exemple</th></tr></thead><tbody><tr><td><b>Job</b></td><td>tâche brève, le conteneur s'arrête à la fin</td><td><code>docker run --rm</code> d'une sauvegarde ou d'un script</td></tr><tr><td><b>Service</b></td><td>reste actif en continu</td><td><code>docker run -d</code> d'un serveur web ou d'une base</td></tr></tbody></table><div class="card"><span class="lab">Diagnostic rapide</span><ul><li><code>docker version</code> et <code>docker info</code> : client et démon répondent-ils ?</li><li><code>docker logs</code> : pourquoi le conteneur s'est-il arrêté ?</li><li><code>docker system prune</code> : nettoyer conteneurs arrêtés, réseaux et images inutilisés.</li></ul></div></div></div>
 </section>
 <section class="slide" data-ch="01" data-v="c">
@@ -172,10 +175,10 @@ docker rm web ; docker container prune   <span class="c"># supprimer un ou tous 
 <div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">Le Dockerfile</span><p>Un fichier texte, <b>une instruction par ligne</b>, lu de haut en bas. Chaque instruction qui modifie le système de fichiers crée une <b>couche</b> (layer) en lecture seule. Les couches sont <b>mises en cache</b> et partagées entre images.</p></div><div class="card"><span class="lab">Les instructions à connaître</span><ul><li><code>FROM</code> image de départ · <code>WORKDIR</code> dossier de travail</li><li><code>COPY</code> fichiers de l'hôte · <code>RUN</code> commande à la <b>construction</b></li><li><code>ENV</code> variable · <code>EXPOSE</code> port documenté</li><li><code>CMD</code> / <code>ENTRYPOINT</code> commande à l'<b>exécution</b></li></ul></div><div class="analogy"><b>Analogie —</b> une recette en étapes numérotées. Si l'étape 3 n'a pas changé, on reprend le plat déjà préparé ; on ne refait que ce qui suit la première étape modifiée.</div></div><div class="code"><div class="codeh"><span>Dockerfile · API Python</span><button class="cpy" type="button">Copier</button></div><pre><code>FROM python:3.11-slim            <span class="c"># image de base légère</span>
 WORKDIR /code
 COPY requirements.txt .          <span class="c"># d'abord les dépendances...</span>
-RUN pip install <span class="c">--no-cache-dir -r requirements.txt</span>
+RUN pip install --no-cache-dir -r requirements.txt
 COPY api/ ./api/                 <span class="c"># ...puis le code (change souvent)</span>
 EXPOSE 80
-CMD ["uvicorn", "api.main:app", "<span class="c">--host", "0.0.0.0", "--port", "80"]</span>
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "80"]
 <span class="c"># docker build -t digicheese-api .   puis   docker run -p 8000:80 digicheese-api</span></code></pre></div></div>
 </section>
 <section class="slide" data-ch="02" data-v="c">
@@ -185,14 +188,14 @@ CMD ["uvicorn", "api.main:app", "<span class="c">--host", "0.0.0.0", "--port", "
 <div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ordre = cache</span><p>Docker réutilise une couche si l'instruction <b>et tout ce qui précède</b> sont inchangés. On place donc ce qui change <b>rarement</b> en haut (dépendances) et ce qui change <b>souvent</b> en bas (code). Copier le code avant <code>pip install</code> relancerait l'installation à chaque modification.</p></div><div class="card"><span class="lab">CMD contre ENTRYPOINT</span><ul><li><code>CMD</code> : commande <b>par défaut</b>, remplaçable par les arguments de <code>docker run</code>.</li><li><code>ENTRYPOINT</code> : exécutable <b>fixe</b> ; les arguments de <code>docker run</code> s'y ajoutent.</li><li>Forme <b>exec</b> <code>["a","b"]</code> (sans shell) préférée : le signal d'arrêt atteint le processus.</li></ul></div></div><div style="display:grid;gap:1.2vh"><div class="code"><div class="codeh"><span>Dockerfile · multi-stage</span><button class="cpy" type="button">Copier</button></div><pre><code>FROM python:3.11 AS builder          <span class="c"># étape 1 : outils de build</span>
 WORKDIR /code
 COPY requirements.txt .
-RUN pip install <span class="c">--user -r requirements.txt</span>
+RUN pip install --user -r requirements.txt
 
 FROM python:3.11-slim                <span class="c"># étape 2 : image finale</span>
-RUN useradd <span class="c">--create-home app        # utilisateur non root</span>
-COPY <span class="c">--from=builder /root/.local /home/app/.local</span>
+RUN useradd --create-home app        <span class="c"># utilisateur non root</span>
+COPY --from=builder /root/.local /home/app/.local
 COPY api/ ./api/
 USER app
-CMD ["uvicorn", "api.main:app", "<span class="c">--host", "0.0.0.0"]</span></code></pre></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p>Le <b>multi-stage</b> ne garde dans l'image finale que ce qui sert à l'exécution : image plus petite, moins de surface d'attaque.</p></div></div></div></div>
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0"]</code></pre></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p>Le <b>multi-stage</b> ne garde dans l'image finale que ce qui sert à l'exécution : image plus petite, moins de surface d'attaque.</p></div></div></div></div>
 </section>
 <section class="slide" data-ch="02" data-v="c">
 <div class="kicker">Chapitre 02 · Images et Dockerfile</div>
@@ -238,7 +241,7 @@ docker scout cves ana/api:1.0       <span class="c"># détail des CVE par paquet
 <div class="pqrow"><span class="pq why2">① Pourquoi</span> <span class="pq">② Quoi</span></div>
 <h2>Persister les données : volume, bind mount, tmpfs</h2>
 <div class="grid g2"><table class="cmp md"><thead><tr><th>Type</th><th>Où vivent les données</th><th>Usage typique</th></tr></thead><tbody><tr><td><b>Volume nommé</b></td><td>Géré par Docker (<code>/var/lib/docker/volumes</code>)</td><td>Base de données : MariaDB, MongoDB</td></tr><tr><td><b>Bind mount</b></td><td>Un dossier précis de l'hôte</td><td>Code source en développement</td></tr><tr><td><b>tmpfs</b></td><td>En mémoire, jamais sur disque</td><td>Secrets ou cache temporaire</td></tr></tbody></table><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">Pourquoi</span><p>La couche inscriptible disparaît avec le conteneur. Un <b>volume</b> a <b>sa propre vie</b> : on supprime et recrée le conteneur, les données restent. Cette séparation permet aussi de <b>mettre à jour l'image</b> sans perdre la base.</p></div><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>docker volume create donnees
-docker run -d <span class="c">--name db -v donnees:/var/lib/mysql mariadb:10.6</span>
+docker run -d --name db -v donnees:/var/lib/mysql mariadb:10.6
 docker rm -f db                       <span class="c"># le conteneur disparaît...</span>
 docker run -d -v donnees:/var/lib/mysql mariadb:10.6   <span class="c"># ...les données restent</span></code></pre></div></div></div>
 </section>
@@ -256,7 +259,7 @@ docker run -d -v donnees:/var/lib/mysql mariadb:10.6   <span class="c"># ...les 
 <h2>IPv4 en bref, pour lire un réseau Docker</h2>
 <div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">Adresse et masque</span><ul><li>Une <b>adresse IPv4</b> : 4 octets de 0 à 255 (32 bits), par exemple <code>172.18.0.5</code>.</li><li>Le <b>masque</b> sépare la partie <b>réseau</b> (bits à 1) de la partie <b>hôte</b> (bits à 0) : <code>255.255.255.0</code> = <b>/24</b> en notation <b>CIDR</b>.</li><li>Un /24 contient 2⁸ = <b>256</b> adresses, dont <b>254</b> utilisables : la première est l'<b>adresse du réseau</b>, la dernière le <b>broadcast</b>.</li><li>Un bit de masque en plus <b>divise</b> le réseau en deux sous-réseaux et le nombre d'hôtes par deux.</li></ul></div><table class="cmp md"><thead><tr><th>Plage privée</th><th>Début</th><th>Fin</th></tr></thead><tbody><tr><td><b>10.0.0.0/8</b></td><td>10.0.0.0</td><td>10.255.255.255</td></tr><tr><td><b>172.16.0.0/12</b></td><td>172.16.0.0</td><td>172.31.255.255 (Docker l'utilise par défaut)</td></tr><tr><td><b>192.168.0.0/16</b></td><td>192.168.0.0</td><td>192.168.255.255</td></tr></tbody></table></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Deux machines sont-elles sur le même réseau ?</span><p>On applique un <b>ET logique</b> entre chaque adresse et le masque : si l'<b>adresse réseau</b> obtenue est identique, elles se joignent directement ; sinon il faut passer par un <b>routeur</b>. Exemple : <code>192.168.1.20/24</code> et <code>192.168.1.200/24</code> → même réseau <code>192.168.1.0</code>.</p></div><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>docker network ls                     <span class="c"># bridge, host, none par défaut</span>
 docker network create app-net         <span class="c"># bridge défini par l'utilisateur</span>
-docker run -dit <span class="c">--name c1 --network app-net alpine</span>
+docker run -dit --name c1 --network app-net alpine
 docker network inspect app-net        <span class="c"># sous-réseau, ex. 172.19.0.0/16</span>
 docker network connect app-net c2     <span class="c"># brancher un conteneur existant</span>
 docker network rm app-net</code></pre></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p>Les adresses privées <b>ne sont pas routées</b> sur Internet : on les réutilise dans chaque réseau local, et Docker en attribue une à chaque conteneur.</p></div></div></div></div>
@@ -301,7 +304,7 @@ docker network rm app-net</code></pre></div><div class="note"><i><svg class="ico
     image: mariadb:10.6
     volumes: ["digicheese-data:/var/lib/mysql"]
     healthcheck:
-      test: ["CMD", "healthcheck.sh", "<span class="c">--connect", "--innodb_initialized"]</span>
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
 volumes:
   digicheese-data: {}</code></pre></div></div>
 </section>
@@ -309,7 +312,7 @@ volumes:
 <div class="kicker">Chapitre 04 · Docker Compose et bonnes pratiques</div>
 <div class="pqrow"><span class="pq how">③ Comment</span> <span class="pq ex">④ Exemple</span></div>
 <h2>Commandes, démarrage ordonné et usage data</h2>
-<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>docker compose up -d <span class="c">--build   # créer et lancer</span>
+<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>docker compose up -d --build   <span class="c"># créer et lancer</span>
 docker compose ps                <span class="c"># état des services</span>
 docker compose logs -f api       <span class="c"># suivre les journaux</span>
 docker compose exec db mariadb -u admin -p   <span class="c"># shell dans un service</span>
@@ -381,9 +384,9 @@ docker compose down -v           <span class="c"># ... et SUPPRIME les volumes</
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/docker-quiz.js?v=1795255982"></script>
-<script src="data/docker-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/docker-quiz.js?v=1796314487"></script>
+<script src="data/docker-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

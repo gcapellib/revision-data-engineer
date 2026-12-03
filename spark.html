@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="spark" data-title="Spark">
 <div id="app" data-theme="papier">
@@ -104,8 +104,9 @@
 </section>
 
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · Exemple à lire</div>
 <h2>Premier contact : cinq lignes de PySpark</h2>
+<p class="lead"><b>Pas besoin de l'exécuter —</b> il suppose des ventes au format Parquet dans <code>lake/ventes</code>. Lis les lignes dans l'ordre : rien n'est calculé avant <code>show()</code>, et le tableau final montre le résultat.</p>
 <div class="grid g2">
   <div class="code"><div class="codeh"><span>python · chiffre d'affaires par magasin</span><button class="cpy" type="button">Copier</button></div><pre><code><span class="kw">from</span> pyspark.sql <span class="kw">import</span> SparkSession, functions <span class="kw">as</span> F
 spark = SparkSession.builder.master(<span class="s">"local[*]"</span>).getOrCreate()  <span class="c"># le moteur</span>
@@ -124,6 +125,7 @@ ventes = spark.read.parquet(<span class="s">"lake/ventes"</span>)               
     <div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Justifier Spark face à pandas, MapReduce ou SQL.</li><li>Construire et <b>optimiser</b> un ETL.</li><li>Organiser les données (Parquet partitionné).</li><li>Préparer les données des modèles d'IA.</li></ul></div>
   </div>
 </div>
+<div class="kicker">Ensuite, le plan du cours</div>
 <div class="flow">
   <div class="step"><b>01 · Modèle</b><small>driver, partitions, paresse, shuffle</small></div>
   <div class="step"><b>02 · DataFrames</b><small>schéma, NULL, ANSI</small></div>
@@ -874,9 +876,9 @@ rejets = msg.filter(F.col(<span class="s">"m.order_id"</span>).isNull())   <span
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/spark-quiz.js?v=1795255982"></script>
-<script src="data/spark-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/spark-quiz.js?v=1796314487"></script>
+<script src="data/spark-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

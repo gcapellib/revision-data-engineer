@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="api-python" data-title="API Python (FastAPI)">
 <div id="app" data-theme="papier">
@@ -72,8 +72,9 @@
 <use class="il" href="#il-laptop" x="35" y="-34" width="40" height="32"/><use class="il" href="#il-gear" x="180" y="-34" width="30" height="30"/><use class="il" href="#il-database" x="322" y="-35" width="26" height="32"/><use class="il" href="#il-model" x="104" y="84" width="32" height="30"/></svg></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · À refaire sur ta machine</div>
 <h2>Premier contact : une API en 8 lignes</h2>
+<p class="lead"><b>À faire —</b> installe <code>pip install fastapi uvicorn</code>, enregistre le code dans <code>main.py</code> et lance <code>uvicorn main:app --reload</code>. Ouvre ensuite les adresses données en commentaire : la flèche <code>-&gt;</code> montre la réponse que tu dois obtenir.</p>
 <div class="grid g2"><div class="code"><div class="codeh"><span>python · FastAPI</span><button class="cpy" type="button">Copier</button></div><pre><code>from fastapi import FastAPI
 app = FastAPI()
 
@@ -83,7 +84,8 @@ def lire(client_id: int, actif: bool = True):   <span class="c"># chemin + param
 <span class="c"># lancer : uvicorn main:app --reload</span>
 <span class="c"># GET /clients/7?actif=false  -&gt;  200 {"id": 7, "actif": false}</span>
 <span class="c"># GET /clients/abc            -&gt;  422 (abc n'est pas un entier)</span>
-<span class="c"># documentation interactive : http://localhost:8000/docs</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Les <b>annotations de type</b> suffisent : FastAPI convertit, <b>valide</b> (422 si invalide) et génère la page <b>/docs</b> (Swagger UI). Aucun code de validation à écrire.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Concevoir et exposer une API documentée et testée.</li><li>Sécuriser l'accès aux données exposées.</li></ul></div></div></div><div class="flow"><div class="step"><b>01</b><small>REST, HTTP, JSON</small></div><div class="step"><b>02</b><small>FastAPI, Pydantic</small></div><div class="step"><b>03</b><small>SQLModel, CRUD</small></div><div class="step"><b>04</b><small>structure, erreurs, tests</small></div></div>
+<span class="c"># documentation interactive : http://localhost:8000/docs</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Les <b>annotations de type</b> suffisent : FastAPI convertit, <b>valide</b> (422 si invalide) et génère la page <b>/docs</b> (Swagger UI). Aucun code de validation à écrire.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Concevoir et exposer une API documentée et testée.</li><li>Sécuriser l'accès aux données exposées.</li></ul></div></div></div><div class="kicker">Ensuite, le plan du cours</div>
+<div class="flow"><div class="step"><b>01</b><small>REST, HTTP, JSON</small></div><div class="step"><b>02</b><small>FastAPI, Pydantic</small></div><div class="step"><b>03</b><small>SQLModel, CRUD</small></div><div class="step"><b>04</b><small>structure, erreurs, tests</small></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/fastapi.svg" alt="Logo API Python (FastAPI)"></div>
@@ -309,9 +311,9 @@ def test_creation(client):
 <div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="code"><div class="codeh"><span>Dockerfile · API FastAPI</span><button class="cpy" type="button">Copier</button></div><pre><code>FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install <span class="c">--no-cache-dir -r requirements.txt</span>
+RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-CMD ["uvicorn", "app.main:app", "<span class="c">--host", "0.0.0.0", "--port", "8000"]</span></code></pre></div><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>docker compose up -d <span class="c">--build              # API + PostgreSQL</span>
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre></div><div class="code"><div class="codeh"><span>shell</span><button class="cpy" type="button">Copier</button></div><pre><code>docker compose up -d --build              <span class="c"># API + PostgreSQL</span>
 docker compose exec api pytest -q         <span class="c"># tests DANS le conteneur</span>
 docker compose down</code></pre></div><div class="note"><i><svg class="ico" aria-hidden="true"><use href="#ti-bulb"/></svg></i><div><p><code>--host 0.0.0.0</code> est indispensable : avec <code>127.0.0.1</code>, Uvicorn n'écoute que l'intérieur du conteneur et le port publié ne répond pas.</p></div></div></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Compose : l'API et sa base</span><ul><li>Deux <b>services</b> : <code>api</code> (construit depuis le Dockerfile) et <code>db</code> (image PostgreSQL ou MariaDB, <b>volume</b> nommé).</li><li>L'URL de connexion vient d'une <b>variable d'environnement</b> : l'hôte est le <b>nom du service</b> <code>db</code>.</li><li>Le détail des images, volumes, réseaux et healthchecks est dans <a href="docker.html">Docker</a>.</li></ul></div><div class="card"><span class="lab">Bonnes pratiques du support</span><ul><li><b>Environnements séparés</b> : <code>docker-compose.override.yml</code> en développement, <code>.env.dev</code> et <code>.env.prod</code>, image de production <b>multi-stage</b>.</li><li><b>Sécurité</b> : aucun secret dans l'image ; <code>.dockerignore</code> exclut <code>.env</code>, <code>.git</code>, <code><i>pycache</i></code>.</li><li><b>Optimisation</b> : image officielle <code>slim</code>, <code>--no-cache-dir</code>, <code>COPY requirements.txt</code> avant le code.</li></ul></div><div class="card"><span class="lab">Aller plus loin sur les tests</span><p>Comparaison <b>pytest / unittest</b>, mesure de <b>couverture</b> avec <code>pytest-cov</code>, mocks et fixtures : voir <a href="tests-python.html">Tests unitaires (Python)</a>. Pour explorer la base pendant le développement, un client graphique comme <b>DBeaver</b> suffit.</p></div></div></div>
 </section>
@@ -371,9 +373,9 @@ docker compose down</code></pre></div><div class="note"><i><svg class="ico" aria
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/api-python-quiz.js?v=1795255982"></script>
-<script src="data/api-python-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/api-python-quiz.js?v=1796314487"></script>
+<script src="data/api-python-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

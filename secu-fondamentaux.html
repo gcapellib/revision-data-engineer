@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="secu-fondamentaux" data-title="Sécurité : fondamentaux">
 <div id="app" data-theme="papier">
@@ -70,9 +70,11 @@
 <div class="flow"><div class="step"><b>1988</b><small><b>Ver Morris</b> : premier grand incident Internet ; naissance des <b>CERT</b></small></div><div class="step"><b>2000s</b><small><b>ISO 27001</b> (2005), phishing, premiers vols massifs de données</small></div><div class="step"><b>2017 · 2018</b><small><b>WannaCry</b>, <b>NotPetya</b> (rançongiciels) ; <b>RGPD</b> applicable (2018)</small></div><div class="step"><b>2022 · 2024</b><small>Directive <b>NIS 2</b> ; <b>AI Act</b> (2024) ; <b>Cyber Resilience Act</b></small></div><div class="step"><b>Aujourd'hui</b><small>Double extorsion, <b>Ransomware as a Service</b>, attaques sur l'IA</small></div></div><div class="grid g2"><div class="card"><span class="lab">Qui est concerné</span><ul><li><b>Tout le monde</b> : une grande part des incidents vient d'une <b>erreur humaine</b> (mot de passe réutilisé, stockage public, clic).</li><li><b>Data Engineers</b> : ils manipulent les <b>actifs les plus convoités</b> (bases, entrepôts, modèles).</li><li>Entités essentielles et importantes : obligations <b>NIS 2</b>.</li></ul></div><div class="sch free"><span class="cap">Les cinq cours de sécurité</span><svg class="dg" viewBox="0 0 460 150" role="img" aria-label="Le cours Fondamentaux est le socle des quatre autres : authentification, cryptographie, vulnérabilités, applications"><rect class="b ok" x="10" y="15" width="140" height="44" rx="8"/><text class="t tc" x="80.0" y="35.0">Fondamentaux</text><text class="s tc" x="80.0" y="50.0">ce cours</text><rect class="b f1" x="160" y="15" width="140" height="44" rx="8"/><text class="t tc" x="230.0" y="35.0">Authentification</text><text class="s tc" x="230.0" y="50.0">identité</text><rect class="b f1" x="310" y="15" width="140" height="44" rx="8"/><text class="t tc" x="380.0" y="35.0">Cryptographie</text><text class="s tc" x="380.0" y="50.0">protéger</text><rect class="b f3" x="85" y="85" width="140" height="44" rx="8"/><text class="t tc" x="155.0" y="105.0">Vulnérabilités</text><text class="s tc" x="155.0" y="120.0">comprendre</text><rect class="b f3" x="235" y="85" width="140" height="44" rx="8"/><text class="t tc" x="305.0" y="105.0">Applications</text><text class="s tc" x="305.0" y="120.0">coder sûr</text></svg></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · Exemple à lire</div>
 <h2>Premier contact : un incident, quatre critères</h2>
-<div class="grid g2"><table class="cmp md"><thead><tr><th>Incident</th><th>Critère atteint</th><th>Attaquant probable</th></tr></thead><tbody><tr><td>Ancien salarié télécharge les prospects avec un compte resté actif</td><td><b>C</b>onfidentialité</td><td>initié</td></tr><tr><td>Faux exemples injectés dans les données d'entraînement d'un scoring</td><td><b>I</b>ntégrité</td><td>criminel</td></tr><tr><td>Site saturé pendant une élection</td><td><b>D</b>isponibilité</td><td>hacktiviste</td></tr><tr><td>Journaux effacés, un compte de service partagé par tous</td><td><b>P</b>reuve</td><td>tout attaquant</td></tr></tbody></table><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Un même incident peut atteindre <b>plusieurs critères</b>. Identifier le critère guide la <b>mesure</b> : confidentialité → chiffrement et accès ; intégrité → contrôles et signatures ; disponibilité → redondance ; preuve → journaux.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Sécuriser les données et les flux.</li><li>Anticiper les risques et réagir aux incidents.</li></ul></div></div></div><div class="flow"><div class="step"><b>01</b><small>risque, DICP</small></div><div class="step"><b>02</b><small>analyse, STRIDE</small></div><div class="step"><b>03</b><small>contrôle d'accès</small></div><div class="step"><b>04</b><small>sécurité de l'IA</small></div><div class="step"><b>05</b><small>détection, réponse</small></div></div>
+<p class="lead"><b>Pas besoin de l'exécuter —</b> quatre incidents réels. Pour chacun, cherche toi-même le critère atteint (confidentialité, intégrité, disponibilité ou preuve) avant de lire la colonne.</p>
+<div class="grid g2"><table class="cmp md"><thead><tr><th>Incident</th><th>Critère atteint</th><th>Attaquant probable</th></tr></thead><tbody><tr><td>Ancien salarié télécharge les prospects avec un compte resté actif</td><td><b>C</b>onfidentialité</td><td>initié</td></tr><tr><td>Faux exemples injectés dans les données d'entraînement d'un scoring</td><td><b>I</b>ntégrité</td><td>criminel</td></tr><tr><td>Site saturé pendant une élection</td><td><b>D</b>isponibilité</td><td>hacktiviste</td></tr><tr><td>Journaux effacés, un compte de service partagé par tous</td><td><b>P</b>reuve</td><td>tout attaquant</td></tr></tbody></table><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>Un même incident peut atteindre <b>plusieurs critères</b>. Identifier le critère guide la <b>mesure</b> : confidentialité → chiffrement et accès ; intégrité → contrôles et signatures ; disponibilité → redondance ; preuve → journaux.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Sécuriser les données et les flux.</li><li>Anticiper les risques et réagir aux incidents.</li></ul></div></div></div><div class="kicker">Ensuite, le plan du cours</div>
+<div class="flow"><div class="step"><b>01</b><small>risque, DICP</small></div><div class="step"><b>02</b><small>analyse, STRIDE</small></div><div class="step"><b>03</b><small>contrôle d'accès</small></div><div class="step"><b>04</b><small>sécurité de l'IA</small></div><div class="step"><b>05</b><small>détection, réponse</small></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/owasp.svg" alt="Logo Sécurité : fondamentaux"></div>
@@ -324,9 +326,9 @@ GRANT analyste TO alice;                        <span class="c">-- alice : un r�
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/secu-fondamentaux-quiz.js?v=1795255982"></script>
-<script src="data/secu-fondamentaux-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/secu-fondamentaux-quiz.js?v=1796314487"></script>
+<script src="data/secu-fondamentaux-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

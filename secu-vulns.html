@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="secu-vulns" data-title="Sécurité : vulnérabilités &amp; attaques">
 <div id="app" data-theme="papier">
@@ -70,13 +70,15 @@
 <div class="flow"><div class="step"><b>1998 · 2003</b><small><b>Injection SQL</b> décrite (1998) ; <b>SQL Slammer</b> (2003)</small></div><div class="step"><b>2003 →</b><small><b>OWASP</b> publie son Top 10 (2003-2004)</small></div><div class="step"><b>2014</b><small><b>Heartbleed</b> (OpenSSL, CVE-2014-0160) : lecture de la mémoire du serveur</small></div><div class="step"><b>2017</b><small><b>Equifax</b> : faille Struts non corrigée, 147 millions de personnes</small></div><div class="step"><b>2021</b><small><b>Log4Shell</b> (CVE-2021-44228) : exécution de code à distance, score CVSS 10</small></div></div><div class="grid g2"><div class="card"><span class="lab">Qui doit comprendre cela</span><ul><li><b>Développeurs</b> : ne pas reproduire les failles classiques.</li><li><b>Data Engineers</b> : API de données, notebooks exposés, dépendances, pipelines.</li><li><b>Jury</b> : montrer qu'on sait <b>lire un incident</b> et remonter à sa cause.</li></ul><p><b>Édition 2025 :</b> le classement a été revu. Le contrôle d'accès reste en tête et absorbe la SSRF, la mauvaise configuration monte en A02, la <b>chaîne d'approvisionnement logicielle</b> entre en A03 et l'injection passe en A05. Les familles à connaître restent les mêmes.</p></div><div class="sch free"><span class="cap">OWASP Top 10 (édition 2021) en un coup d'œil</span><svg class="dg" viewBox="0 0 460 140" role="img" aria-label="Quelques catégories du Top 10 OWASP : contrôle d&#x27;accès défaillant, injection, mauvaise configuration, composants vulnérables, authentification, SSRF"><rect class="b f3" x="10" y="15" width="140" height="40" rx="8"/><text class="t tc" x="80.0" y="40.0">A01 Contrôle accès</text><rect class="b f3" x="160" y="15" width="140" height="40" rx="8"/><text class="t tc" x="230.0" y="40.0">A03 Injection</text><rect class="b f3" x="310" y="15" width="140" height="40" rx="8"/><text class="t tc" x="380.0" y="40.0">A05 Config. faible</text><rect class="b f1" x="10" y="70" width="140" height="40" rx="8"/><text class="t tc" x="80.0" y="95.0">A06 Composants</text><rect class="b f1" x="160" y="70" width="140" height="40" rx="8"/><text class="t tc" x="230.0" y="95.0">A07 Identification</text><rect class="b f1" x="310" y="70" width="140" height="40" rx="8"/><text class="t tc" x="380.0" y="95.0">A10 SSRF</text></svg></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · Exemple à lire</div>
 <h2>Premier contact : une injection SQL en trois lignes</h2>
+<p class="lead"><b>Pas besoin de l'exécuter —</b> à ne jamais reproduire. Suis la saisie de l'attaquant (première ligne) jusqu'à la requête obtenue (troisième ligne) : c'est elle qui change de sens.</p>
 <div class="grid g2"><div class="code"><div class="codeh"><span>python · code VULNÉRABLE (ne jamais faire)</span><button class="cpy" type="button">Copier</button></div><pre><code>nom = input("Nom : ")                       <span class="c"># l'attaquant saisit :  ' OR '1'='1</span>
 sql = "SELECT * FROM clients WHERE nom = '" + nom + "'"
 <span class="c"># requête obtenue :  SELECT * FROM clients WHERE nom = '' OR '1'='1'</span>
 <span class="c"># -&gt; la condition est toujours vraie : TOUS les clients sont renvoyés</span>
-<span class="c"># avec  '; DROP TABLE clients; --  : suppression de la table</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>L'attaquant n'a pas cassé un chiffrement : il a <b>changé le sens</b> de la requête. Racine : <b>mélange du code et des données</b>. La barrière (requêtes <b>paramétrées</b>) est expliquée au cours <a href="secu-applis.html">Applications</a>.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Identifier les vulnérabilités et leurs causes.</li><li>Évaluer la gravité et prioriser les correctifs.</li></ul></div></div></div><div class="flow"><div class="step"><b>01</b><small>anatomie, CVE, CVSS</small></div><div class="step"><b>02</b><small>OWASP : injection, XSS, accès</small></div><div class="step"><b>03</b><small>attaquants, kill chain</small></div><div class="step"><b>04</b><small>pentest</small></div></div>
+<span class="c"># avec  '; DROP TABLE clients; --  : suppression de la table</span></code></pre></div><div style="display:grid;gap:1.2vh"><div class="card"><span class="lab">Ce qu'il faut remarquer</span><p>L'attaquant n'a pas cassé un chiffrement : il a <b>changé le sens</b> de la requête. Racine : <b>mélange du code et des données</b>. La barrière (requêtes <b>paramétrées</b>) est expliquée au cours <a href="secu-applis.html">Applications</a>.</p></div><div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Identifier les vulnérabilités et leurs causes.</li><li>Évaluer la gravité et prioriser les correctifs.</li></ul></div></div></div><div class="kicker">Ensuite, le plan du cours</div>
+<div class="flow"><div class="step"><b>01</b><small>anatomie, CVE, CVSS</small></div><div class="step"><b>02</b><small>OWASP : injection, XSS, accès</small></div><div class="step"><b>03</b><small>attaquants, kill chain</small></div><div class="step"><b>04</b><small>pentest</small></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/owasp.svg" alt="Logo Sécurité : vulnérabilités &amp; attaques"></div>
@@ -279,9 +281,9 @@ sql = "SELECT * FROM clients WHERE nom = '" + nom + "'"
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/secu-vulns-quiz.js?v=1795255982"></script>
-<script src="data/secu-vulns-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/secu-vulns-quiz.js?v=1796314487"></script>
+<script src="data/secu-vulns-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>

@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1795255982">
-<link rel="stylesheet" href="assets/photos.css?v=1795255982">
-<link rel="stylesheet" href="assets/revision.css?v=1795255982">
+<link rel="stylesheet" href="assets/base.css?v=1796314487">
+<link rel="stylesheet" href="assets/photos.css?v=1796314487">
+<link rel="stylesheet" href="assets/revision.css?v=1796314487">
 </head>
 <body data-page="course" data-course="kafka" data-title="Kafka">
 <div id="app" data-theme="papier">
@@ -108,8 +108,9 @@
 </section>
 
 <section class="slide" data-ch="00" data-v="c">
-<div class="kicker">Immersion · 3 / 3</div>
+<div class="kicker">Immersion · 3 / 3 · À refaire sur ta machine</div>
 <h2>Premier contact : écrire un événement, le relire</h2>
+<p class="lead"><b>À faire —</b> dans le conteneur Kafka du cours, avec trois terminaux : un pour créer le topic, un pour écrire (producer), un pour lire (consumer). Les lignes qui commencent par <code>&gt;</code> sont ce que tu tapes ; celles en commentaire, ce que le consumer affiche.</p>
 <div class="grid g2">
   <div class="code"><div class="codeh"><span>bash · conteneur du cours</span><button class="cpy" type="button">Copier</button></div><pre><code>kafka-topics.sh --create --topic commandes \
   --partitions 3 --bootstrap-server localhost:9092   <span class="c"># le « registre »</span>
@@ -128,6 +129,7 @@ kafka-console-consumer.sh --topic commandes \
     <div class="card"><span class="lab">Ce que le jury attend</span><ul><li>Traiter la <b>vélocité</b> : justifier une architecture temps réel.</li><li>Ingérer et transporter de façon fiable (garanties de livraison).</li><li><b>C7–C9</b> — architecture découplée, orientée événements.</li></ul></div>
   </div>
 </div>
+<div class="kicker">Ensuite, le plan du cours</div>
 <div class="flow">
   <div class="step"><b>01 · Pourquoi</b><small>découplage, log, cas d'usage</small></div>
   <div class="step"><b>02 · Topics</b><small>partitions, offsets, réplication</small></div>
@@ -582,9 +584,9 @@ c.subscribe([<span class="s">"temperatures"</span>])
 </div>
 
 </div>
-<script src="assets/icons.js?v=1795255982"></script>
-<script src="data/kafka-quiz.js?v=1795255982"></script>
-<script src="data/kafka-glossary.js?v=1795255982"></script>
-<script src="assets/engine.js?v=1795255982"></script>
+<script src="assets/icons.js?v=1796314487"></script>
+<script src="data/kafka-quiz.js?v=1796314487"></script>
+<script src="data/kafka-glossary.js?v=1796314487"></script>
+<script src="assets/engine.js?v=1796314487"></script>
 </body>
 </html>
