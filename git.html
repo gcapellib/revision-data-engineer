@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796317250">
-<link rel="stylesheet" href="assets/photos.css?v=1796317250">
-<link rel="stylesheet" href="assets/revision.css?v=1796317250">
+<link rel="stylesheet" href="assets/base.css?v=1796317678">
+<link rel="stylesheet" href="assets/photos.css?v=1796317678">
+<link rel="stylesheet" href="assets/revision.css?v=1796317678">
 </head>
 <body data-page="course" data-course="git" data-title="Git">
 <div id="app" data-theme="papier">
@@ -62,7 +62,7 @@
 <section class="slide" data-ch="00" data-v="c">
 <div class="kicker">Immersion · 1 / 3</div>
 <h2>Comment dix personnes modifient-elles les mêmes fichiers pendant des mois, retrouvent qui a changé quoi, et reviennent à la version de mardi dernier ?</h2>
-<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card bad"><span class="lab">Se passer des fichiers « projet_final_v3_VRAI.zip »</span><p>Versions perdues, modifications écrasées, impossible de savoir qui a cassé quoi ni de fusionner deux travaux.</p></div><div class="card hl"><span class="lab">Un système de gestion de versions</span><p>Chaque changement est un <b>commit</b> daté, signé, commenté. L'<b>historique</b> permet de comparer, d'annuler et de <b>fusionner</b> les travaux de chacun.</p></div></div><div style="display:grid;gap:1.2vh"><p class="punch"><b>Git</b> est un système de gestion de versions <b>distribué</b> : chaque développeur possède une <b>copie complète</b> du dépôt et de son historique. Il enregistre des <b>instantanés</b> (snapshots) du projet, identifiés par un <b>hash</b>. Les <b>branches</b> sont des lignes de travail parallèles, légères et peu coûteuses.</p><div class="analogy"><b>Analogie —</b> un livre dont chaque auteur garde une copie complète avec toutes les révisions ; on propose des chapitres modifiés et on les fusionne dans la version commune.</div></div></div>
+<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card bad"><span class="lab">Se passer des fichiers « projet_final_v3_VRAI.zip »</span><p>Versions perdues, modifications écrasées, impossible de savoir qui a cassé quoi ni de fusionner deux travaux.</p></div><div class="card hl"><span class="lab">Un système de gestion de versions</span><p>Chaque changement est un <b>commit</b> daté, attribué à son auteur, commenté. L'<b>historique</b> permet de comparer, d'annuler et de <b>fusionner</b> les travaux de chacun.</p></div></div><div style="display:grid;gap:1.2vh"><p class="punch"><b>Git</b> est un système de gestion de versions <b>distribué</b> : chaque développeur possède une <b>copie complète</b> du dépôt et de son historique. Il enregistre des <b>instantanés</b> (snapshots) du projet, identifiés par un <b>hash</b>. Les <b>branches</b> sont des lignes de travail parallèles, légères et peu coûteuses.</p><div class="analogy"><b>Analogie —</b> un livre dont chaque auteur garde une copie complète avec toutes les révisions ; on propose des chapitres modifiés et on les fusionne dans la version commune.</div></div></div>
 </section>
 <section class="slide" data-ch="00" data-v="c">
 <div class="kicker">Immersion · 2 / 3</div>
@@ -176,7 +176,7 @@ prix = round(prix_ht * 1.2, 2) <span class="c"># version de l'autre branche</spa
 <div class="kicker">Chapitre 02 · Branches, fusion et conflits</div>
 <div class="pqrow"><span class="pq trap">⑤ Pièges</span> <span class="pq sum">⑥ Résumé</span></div>
 <h2>Pièges et résumé</h2>
-<div class="grid g2"><div class="trap-list"><div><b>Branche qui vit trop longtemps</b> : conflits massifs ; fusionner souvent, branches courtes.</div><div><b>Rebaser une branche partagée</b> : les collègues se retrouvent avec des historiques divergents.</div><div><b>Résoudre un conflit en gardant tout</b> les marqueurs <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> dans le code.</div><div><b>Travailler directement sur <code>main</code></b> : une erreur arrive en production.</div><div><b>Oublier de se mettre à jour</b> avant de pousser : <code>push</code> refusé (non fast-forward).</div></div><ol class="sum-list"><li>Branche = pointeur ; <code>switch -c</code> crée, <code>merge</code> fusionne.</li><li>merge : historique fidèle ; rebase : historique linéaire mais réécrit.</li><li>Conflit = mêmes lignes modifiées : choisir, <code>add</code>, <code>commit</code>, tester.</li><li>Branches courtes et fusion fréquente.</li></ol></div>
+<div class="grid g2"><div class="trap-list"><div><b>Branche qui vit trop longtemps</b> : conflits massifs ; fusionner souvent, branches courtes.</div><div><b>Rebaser une branche partagée</b> : les collègues se retrouvent avec des historiques divergents.</div><div><b>Oublier des marqueurs de conflit</b> : un <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> resté dans le code casse le programme.</div><div><b>Travailler directement sur <code>main</code></b> : une erreur arrive en production.</div><div><b>Oublier de se mettre à jour</b> avant de pousser : <code>push</code> refusé (non fast-forward).</div></div><ol class="sum-list"><li>Branche = pointeur ; <code>switch -c</code> crée, <code>merge</code> fusionne.</li><li>merge : historique fidèle ; rebase : historique linéaire mais réécrit.</li><li>Conflit = mêmes lignes modifiées : choisir, <code>add</code>, <code>commit</code>, tester.</li><li>Branches courtes et fusion fréquente.</li></ol></div>
 </section>
 <section class="slide" data-ch="02" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/git.svg" alt="Logo Git"></div>
@@ -269,9 +269,9 @@ git push -u origin fix/doublons        <span class="c"># publier</span>
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796317250"></script>
-<script src="data/git-quiz.js?v=1796317250"></script>
-<script src="data/git-glossary.js?v=1796317250"></script>
-<script src="assets/engine.js?v=1796317250"></script>
+<script src="assets/icons.js?v=1796317678"></script>
+<script src="data/git-quiz.js?v=1796317678"></script>
+<script src="data/git-glossary.js?v=1796317678"></script>
+<script src="assets/engine.js?v=1796317678"></script>
 </body>
 </html>
