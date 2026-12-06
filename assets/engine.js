@@ -329,7 +329,7 @@
     var h = '<ul class="opts">';
     opts.forEach(function (o, i) { h += '<li><button class="opt" type="button" data-ok="' + (o[1] ? 1 : 0) + '"' + (q.type === "multi" ? ' aria-pressed="false"' : "") + "><b>" + L[i] + "</b><span>" + o[0] + "</span></button></li>"; });
     h += "</ul>";
-    if (q.type === "multi") h += '<div class="btnrow"><button class="btn pri js-valid" type="button" disabled>Valider ma sélection</button><span class="mini">Coche toutes les bonnes réponses, puis valide.</span></div>';
+    if (q.type === "multi") h += '<div class="btnrow"><button class="btn pri js-valid" type="button" disabled>Valider ma sélection</button></div>';
     h += '<div class="why"><span class="vd2"></span>' + q.why + (q.ch && this.o.chLink ? ' <span class="mini">À revoir : <a data-goch="' + q.ch + '">→ chapitre ' + q.ch + "</a></span>" : "") + '</div><button class="btn qretry" type="button" hidden>↺ Réessayer cette question</button>';
     abp.innerHTML = h;
     markCx($(".why", el));
