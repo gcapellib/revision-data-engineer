@@ -176,7 +176,7 @@
     var body = alts.map(function (a) { return a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|");
     try { cxRe = new RegExp("(?<![\\p{L}\\p{N}_])(" + body + ")(?![\\p{L}\\p{N}_])", "giu"); } catch (e) { cxRe = null; }
   })();
-  var CX_SKIP = "pre, .code, svg, script, style, .opts, .ah, h1, h2, .kicker, .pq, .lab, .cx, a, button, .gl b, .qtag, .scorebar, .qtools, .codeline, .chips, #ctip";
+  var CX_SKIP = "pre, .code, svg, script, style, .opts, .ah, h1, h2, .kicker, .pq, .lab, .cx, a, button, .gl b, .qtag, .qhead, .codeline, .chips, #ctip";
   var CX_BLOCK = "p, li, td, th, dd, dt, .why, .analogy, .step, .punch, .note, .card, .trap-list > div";
   function markCx(root) {
     if (!cxRe || !root) return;
@@ -236,8 +236,9 @@
     var self = this, box = this.box, list = shuffleQuestions && this.o.shuffleQ ? shuffle(this.src) : this.src.slice();
     this.qs = list; this.res = {};
     var tot = list.length;
-    var html = '<div class="scorebar"><span class="scorepill"><span class="js-got">0</span> / ' + tot + '</span><div class="bar"><i class="js-bar" style="--w:0%"></i></div><span class="mini"><span class="js-ans">0</span> / ' + tot + ' répondues' + (this.o.best != null ? ' · <span class="js-best"></span>' : "") + "</span></div>";
+    var html = '<div class="qhead"><div class="scorebar"><span class="scorepill" title="bonnes réponses / total"><span class="js-got">0</span> / ' + tot + '</span><div class="bar sbar"><i class="sok js-bar" style="--w:0%"></i><i class="sko js-barko" style="--w:0%"></i></div><span class="mini sbc"><b class="cok">✓ <span class="js-got2">0</span> juste<span class="js-pok">s</span></b><b class="cko">✗ <span class="js-ko">0</span> erreur<span class="js-pko">s</span></b><span><span class="js-left">' + tot + '</span> à faire</span>' + (this.o.best != null ? '<span class="js-best"></span>' : "") + "</span></div>";
     if (this.o.tools) html += '<div class="btnrow qtools"><button class="btn js-errs" type="button">' + ICO("search") + ' Revoir mes erreurs</button><button class="btn js-all" type="button">Tout afficher</button><button class="btn pri js-restart" type="button">↺ Recommencer (nouveau mélange)</button></div>';
+    html += "</div>";
     html += '<div class="accg">';
     list.forEach(function (q, k) {
       var tag = q.type === "multi" ? '<span class="qtag">plusieurs réponses</span>' : q.type === "tf" ? '<span class="qtag">vrai / faux</span>' : "";
@@ -301,9 +302,12 @@
     $(".qretry", el).addEventListener("click", function () { delete self.res[k]; self.mount(el, k); el.classList.add("open"); self.score(); });
   };
   Quiz.prototype.score = function () {
-    var box = this.box, tot = this.qs.length, keys = Object.keys(this.res), got = keys.filter(function (k) { return this.res[k]; }, this).length;
-    $(".js-got", box).textContent = got; $(".js-ans", box).textContent = keys.length;
-    $(".js-bar", box).style.setProperty("--w", (keys.length ? (got / tot) * 100 : 0) + "%");
+    var box = this.box, tot = this.qs.length, keys = Object.keys(this.res), got = keys.filter(function (k) { return this.res[k]; }, this).length, ko = keys.length - got;
+    $(".js-got", box).textContent = got; $(".js-got2", box).textContent = got; $(".js-ko", box).textContent = ko;
+    $(".js-left", box).textContent = tot - keys.length;
+    $(".js-pok", box).textContent = got > 1 ? "s" : ""; $(".js-pko", box).textContent = ko > 1 ? "s" : "";
+    $(".js-bar", box).style.setProperty("--w", (got / tot) * 100 + "%");
+    $(".js-barko", box).style.setProperty("--w", (ko / tot) * 100 + "%");
     if (this.o.onScore) this.o.onScore(got, keys.length, tot, this);
   };
 

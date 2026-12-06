@@ -10,7 +10,7 @@
 
 /* ---------- Diapositives ---------- */
 .slide.off { display: none !important; }
-.slide { padding-top: 11vh; }
+.slide { --pt: 11vh; padding-top: var(--pt); }
 #brand a { color: inherit; text-decoration: none; }
 #brand a:hover { color: var(--accent); }
 .sch { cursor: default; }
@@ -73,7 +73,22 @@ h2 { max-width: none; }
 .opt.miss::after { content: "oubliée"; margin-left: auto; font: 700 .7em var(--mono); color: var(--accent2); text-transform: uppercase; letter-spacing: .1em; }
 .opt span { min-width: 0; }
 .qz.hide { display: none; }
-.qtools { margin: .4vh 0 .6vh; }
+.qtools { margin: .5vh 0 0; }
+/* En-tête du quiz : reste visible pendant qu'on fait défiler les questions (la .slide est le conteneur qui défile).
+   Chrome compte top depuis le bord du contenu (après padding-top) : on retranche --pt pour se caler sous le fondu haut (9,5vh, mask-image). */
+.qhead { position: sticky; top: calc(9.5vh - var(--pt, 11vh)); z-index: 5; margin: 0 0 1.2vh; padding: .9vh 1.1vw; border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--sfill) 92%, transparent); border: 1px solid var(--card-bd);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.qhead .scorebar { gap: .6em 1em; }
+.qhead .sbar { display: flex; height: .7em; }
+.qhead .sbar i, .slide.active .qhead .sbar i { flex: none; width: var(--w, 0%) !important; border-radius: 0; box-shadow: none; transition: width .6s var(--ease); }
+.qhead .sbar .sok { background: var(--accent2); }
+.qhead .sbar .sko { background: var(--bad); }
+.sbc { display: inline-flex; flex-wrap: wrap; gap: .3em 1em; align-items: baseline; }
+.sbc .cok { color: var(--accent2); } .sbc .cko { color: var(--bad); }
+.sbc b { font: 800 1em var(--mono); }
+.qhead .btnrow { gap: .5em; }
+.qhead .btn { padding: .35em 1em; font-size: .8em; }
 .qend { border-color: var(--accent); }
 .qend h3 { margin-bottom: .3em; }
 .why { line-height: 1.5; }
@@ -102,7 +117,7 @@ h2 { max-width: none; }
   #topbar { top: 1.2vh; gap: 6px; flex-wrap: wrap; justify-content: center; width: 94vw; }
   #prog { display: none; }
   #brand { display: none; }
-  .slide { padding-top: 13vh; }
+  .slide { --pt: 13vh; padding-top: var(--pt); }
   #navb { bottom: 9vh; }
   #toc .tg { grid-template-columns: 1fr 1fr; }
 }
@@ -155,6 +170,7 @@ body[data-page="home"] #bg, body[data-page="pipeline"] #bg { position: fixed; in
 /* Flèches latérales = seule navigation souris : toujours visibles */
 .arrow { opacity: .55; font-size: clamp(28px, 2.6vw, 44px); width: 4.5vw; }
 .arrow:hover { opacity: 1; }
+#next { right: calc(var(--panel, 0vw) + 18px); }   /* laisse la barre de défilement de la diapo cliquable */
 /* Logos officiels : sur un fond blanc pour rester lisibles dans tous les thèmes */
 .chlogo { position: absolute; top: 10vh; right: calc(6vw + var(--panel, 0vw)); height: clamp(46px, 8.5vh, 92px); width: auto; max-width: 22vw; object-fit: contain; background: #fff; border-radius: 14px; padding: 8px 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); z-index: 2; }
 .chlogo.big { height: clamp(80px, 15vh, 160px); top: 12vh; }
