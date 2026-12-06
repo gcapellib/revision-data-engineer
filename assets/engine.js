@@ -266,7 +266,33 @@
       var top = sl.getBoundingClientRect().top + window.innerHeight * 0.095, h = hd.getBoundingClientRect(), b = box.getBoundingClientRect();
       var stuck = h.top <= top + 1 && b.bottom > h.bottom + 4;
       hd.classList.toggle("stuck", stuck); sl.classList.toggle("qstuck", stuck);
+      /* la liste est coupée 10 px sous la barre (même écart que l'alignement de Quiz.toggle) :
+         rien ne transparaît dans ses coins arrondis, et une marge vide reste toujours sous elle */
+      var g = $(".accg", box); if (!g) return;
+      var cut = stuck ? Math.max(0, h.bottom + 10 - g.getBoundingClientRect().top) : 0;
+      g.style.clipPath = cut ? "inset(" + cut + "px -40px -40px -40px)" : "";
     }
+    /* Recalage à l'arrêt du défilement : une question à cheval sur la ligne de coupe est montrée en entier
+       (si elle est surtout visible) ou laissée filer au profit de la suivante. Une question ouverte dont on
+       lit déjà le contenu (son en-tête est passé sous la ligne) n'est pas touchée. */
+    function snap() {
+      var hd = $(".qhead", box); if (!hd || !hd.classList.contains("stuck")) return;
+      var line = hd.getBoundingClientRect().bottom + 10, qs = $$(".qz", box).filter(function (q) { return !q.classList.contains("hide"); });
+      for (var i = 0; i < qs.length; i++) {
+        var r = qs[i].getBoundingClientRect();
+        if (r.top >= line - 1 || r.bottom <= line + 1) continue;
+        var hidden = line - r.top, headH = $(".ah", qs[i]).getBoundingClientRect().height;
+        if (qs[i].classList.contains("open") && hidden > headH) return;
+        var down = qs[i + 1] ? qs[i + 1].getBoundingClientRect().top - line : 0;
+        var room = sl.scrollHeight - sl.clientHeight - sl.scrollTop; /* en bas de page, on ne peut plus avancer */
+        if (qs[i].classList.contains("open") || hidden <= r.height / 2 || !qs[i + 1] || down > room + 1) sl.scrollBy({ top: -hidden, behavior: "smooth" });
+        else sl.scrollBy({ top: down, behavior: "smooth" });
+        return;
+      }
+    }
+    var tSnap; /* pause de 140 ms = fin du défilement (scrollend ne part pas toujours, ex. défilement programmé) */
+    sl.addEventListener("scroll", function () { clearTimeout(tSnap); tSnap = setTimeout(snap, 140); }, { passive: true });
+    this.upd = upd; this.snap = snap;
     sl.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
   };
   Quiz.prototype.toggle = function (el) {
