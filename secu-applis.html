@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796565893">
-<link rel="stylesheet" href="assets/photos.css?v=1796565893">
-<link rel="stylesheet" href="assets/revision.css?v=1796565893">
+<link rel="stylesheet" href="assets/base.css?v=1796569130">
+<link rel="stylesheet" href="assets/photos.css?v=1796569130">
+<link rel="stylesheet" href="assets/revision.css?v=1796569130">
 </head>
 <body data-page="course" data-course="secu-applis" data-title="Sécurité des applications &amp; protocoles">
 <div id="app" data-theme="papier">
@@ -176,7 +176,7 @@ except Exception:
 <div class="kicker">Chapitre 02 · Erreurs, journaux, dépendances et revue de code</div>
 <div class="pqrow"><span class="pq trap">⑤ Pièges</span> <span class="pq sum">⑥ Résumé</span></div>
 <h2>La revue de code de sécurité, pièges et résumé</h2>
-<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">Méthode en trois passes</span><ul><li><b>1. Vue d'ensemble</b> : que fait le changement ? quelles <b>entrées</b>, <b>sorties</b>, <b>droits</b> ?</li><li><b>2. Suivre la donnée non fiable</b> de sa <b>source</b> (requête, fichier) à son <b>puits</b> (SQL, commande, HTML, fichier).</li><li><b>3. Checklist</b> : secrets, <code>eval</code>, <code>pickle.loads</code>, <code>yaml.load</code>, <code>shell=True</code>, <code>verify=False</code>, MD5/SHA-1, <code>random</code> pour la sécurité, contrôle d'accès manquant.</li></ul></div><div class="card"><span class="lab">Lire un diff, rédiger un rapport</span><p>On ne lit pas que les lignes modifiées : on regarde le <b>contexte</b>. Le rapport donne pour chaque point : <b>gravité</b>, <b>localisation</b>, <b>explication</b>, <b>correctif proposé</b>. Le code <b>généré par IA</b> se relit comme n'importe quel code.</p></div></div><div style="display:grid;gap:1.2vh"><div class="trap-list"><div><b>Message d'erreur détaillé en production</b> : cartographie pour l'attaquant.</div><div><b>Journaliser le mot de passe</b> ou le jeton « pour déboguer ».</div><div><b>Dépendances jamais mises à jour</b> : failles publiques exploitées automatiquement.</div><div><b>Revue qui ne regarde que le style</b> : la sécurité se cherche explicitement.</div><div><b>Faire confiance au code généré par IA</b> sans relecture.</div></div><ol class="sum-list"><li>Erreurs génériques côté client, détails dans les journaux ; pas de secret dans les logs.</li><li>SCA, versions épinglées, SBOM, réponse rapide aux CVE.</li><li>En-têtes : CSP, HSTS, nosniff, frame-ancestors, Referrer-Policy.</li><li>Revue en trois passes : vue d'ensemble, source → puits, checklist.</li></ol></div></div>
+<div class="grid g2"><div style="display:grid;gap:1.2vh"><div class="card hl"><span class="lab">Méthode en trois passes</span><ul><li><b>1. Vue d'ensemble</b> : que fait le changement ? quelles <b>entrées</b>, <b>sorties</b>, <b>droits</b> ?</li><li><b>2. Suivre la donnée non fiable</b> de sa <b>source</b> (requête, fichier) à son <b>puits</b> (SQL, commande, HTML, fichier).</li><li><b>3. Checklist</b> : secrets, <code>eval</code>, <code>pickle.loads</code>, <code>yaml.load</code> sans <code>SafeLoader</code>, <code>shell=True</code>, <code>verify=False</code>, MD5/SHA-1, <code>random</code> pour la sécurité, contrôle d'accès manquant.</li></ul></div><div class="card"><span class="lab">Lire un diff, rédiger un rapport</span><p>On ne lit pas que les lignes modifiées : on regarde le <b>contexte</b>. Le rapport donne pour chaque point : <b>gravité</b>, <b>localisation</b>, <b>explication</b>, <b>correctif proposé</b>. Le code <b>généré par IA</b> se relit comme n'importe quel code.</p></div></div><div style="display:grid;gap:1.2vh"><div class="trap-list"><div><b>Message d'erreur détaillé en production</b> : cartographie pour l'attaquant.</div><div><b>Journaliser le mot de passe</b> ou le jeton « pour déboguer ».</div><div><b>Dépendances jamais mises à jour</b> : failles publiques exploitées automatiquement.</div><div><b>Revue qui ne regarde que le style</b> : la sécurité se cherche explicitement.</div><div><b>Faire confiance au code généré par IA</b> sans relecture.</div></div><ol class="sum-list"><li>Erreurs génériques côté client, détails dans les journaux ; pas de secret dans les logs.</li><li>SCA, versions épinglées, SBOM, réponse rapide aux CVE.</li><li>En-têtes : CSP, HSTS, nosniff, frame-ancestors, Referrer-Policy.</li><li>Revue en trois passes : vue d'ensemble, source → puits, checklist.</li></ol></div></div>
 </section>
 <section class="slide" data-ch="02" data-v="e">
 <div class="chlogos"><img class="chlogo" src="assets/logos/owasp.svg" alt="Logo Sécurité des applications &amp; protocoles"></div>
@@ -300,9 +300,9 @@ except Exception:
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796565893"></script>
-<script src="data/secu-applis-quiz.js?v=1796565894"></script>
-<script src="data/secu-applis-glossary.js?v=1796565894"></script>
-<script src="assets/engine.js?v=1796565893"></script>
+<script src="assets/icons.js?v=1796569130"></script>
+<script src="data/secu-applis-quiz.js?v=1796569130"></script>
+<script src="data/secu-applis-glossary.js?v=1796569130"></script>
+<script src="assets/engine.js?v=1796569130"></script>
 </body>
 </html>

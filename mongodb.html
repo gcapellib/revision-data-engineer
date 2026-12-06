@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Jost:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Outfit:wght@400;500;600;800&family=Sora:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/base.css?v=1796565893">
-<link rel="stylesheet" href="assets/photos.css?v=1796565893">
-<link rel="stylesheet" href="assets/revision.css?v=1796565893">
+<link rel="stylesheet" href="assets/base.css?v=1796569130">
+<link rel="stylesheet" href="assets/photos.css?v=1796569130">
+<link rel="stylesheet" href="assets/revision.css?v=1796569130">
 </head>
 <body data-page="course" data-course="mongodb" data-title="NoSQL : MongoDB &amp; Python">
 <div id="app" data-theme="papier">
@@ -297,7 +297,7 @@ db.produits.bulk_write(ops, ordered=<span class="kw">False</span>)   <span class
     <div class="trap-list">
       <div><b>Oublier l'opérateur</b> : <code>update_one(f, {"nom": "x"})</code> → <code>WriteError</code>. Pour remplacer tout le document : <code>replace_one</code> (qui supprime les champs non fournis).</div>
       <div><b>matched ≠ modified</b> : 1 trouvé, 0 modifié si la valeur était déjà la bonne.</div>
-      <div><b><code>$set</code>, <code>$inc</code>, <code>$push</code> créent</b> les champs absents (c'est ainsi que le schéma évolue).</div>
+      <div><b><code>$set</code>, <code>$inc</code>, <code>$push</code>, <code>$addToSet</code> créent</b> les champs absents (c'est ainsi que le schéma évolue) ; <code>$addToSet</code> ajoute au tableau sans doublon.</div>
       <div><b><code>delete_many({})</code></b> vide la collection sans confirmation : compter d'abord avec le même filtre.</div>
     </div>
     <div class="card"><span class="lab">Supprimer en production</span><p><b>Suppression logique</b> (<i>soft delete</i>) : <code>{"$set": {"supprime_le": maintenant}}</code>, puis purge automatique par un <b>index TTL</b> (<code>expireAfterSeconds</code>). Erreur <b>E11000</b> = violation d'index unique (<code>DuplicateKeyError</code>) : on tente l'insertion et on l'attrape, plutôt que de tester l'existence avant.</p></div>
@@ -318,7 +318,7 @@ db.produits.bulk_write(ops, ordered=<span class="kw">False</span>)   <span class
 <div class="fiche">
   <div class="card"><span class="lab">Connexion</span><p>1 <code>MongoClient</code> par processus (pool) ; il ne se connecte pas : <code>ping</code> ; <code>tz_aware=True</code> ; URI dans <code>.env</code> ; <code>authSource</code> = base de l'utilisateur.</p></div>
   <div class="card"><span class="lab">Lire</span><div class="cmdlist"><div><code>find_one</code><span>un document ou None</span></div><div><code>find(filtre, projection)</code><span>curseur paresseux</span></div><div><code>ObjectId(s)</code><span>une chaîne ne matche pas</span></div><div><code>_id &gt; dernier</code><span>pagination sans skip</span></div></div></div>
-  <div class="card"><span class="lab">Écrire</span><div class="cmdlist"><div><code>$set $inc $push $unset</code><span>opérateurs obligatoires</span></div><div><code>matched / modified</code><span>trouvé / changé</span></div><div><code>upsert + $setOnInsert</code><span>import idempotent</span></div><div><code>bulk_write(ordered=False)</code><span>par lots</span></div></div></div>
+  <div class="card"><span class="lab">Écrire</span><div class="cmdlist"><div><code>$set $inc $push $addToSet $unset</code><span>opérateurs obligatoires</span></div><div><code>matched / modified</code><span>trouvé / changé</span></div><div><code>upsert + $setOnInsert</code><span>import idempotent</span></div><div><code>bulk_write(ordered=False)</code><span>par lots</span></div></div></div>
   <div class="card"><span class="lab">Supprimer et erreurs</span><p>Soft delete + index <b>TTL</b>. <code>delete_many({})</code> = tout. <b>E11000</b> = doublon sur index unique. <code>BulkWriteError</code> = échec partiel.</p></div>
 </div>
 </section>
@@ -545,9 +545,9 @@ plan = db.produits.find({<span class="s">"categorie"</span>: <span class="s">"pa
 </div>
 
 </div>
-<script src="assets/icons.js?v=1796565893"></script>
-<script src="data/mongodb-quiz.js?v=1796565894"></script>
-<script src="data/mongodb-glossary.js?v=1796565894"></script>
-<script src="assets/engine.js?v=1796565893"></script>
+<script src="assets/icons.js?v=1796569130"></script>
+<script src="data/mongodb-quiz.js?v=1796569130"></script>
+<script src="data/mongodb-glossary.js?v=1796569130"></script>
+<script src="assets/engine.js?v=1796569130"></script>
 </body>
 </html>
