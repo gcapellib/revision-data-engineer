@@ -276,7 +276,7 @@
        (si elle est surtout visible) ou laissée filer au profit de la suivante. Une question ouverte dont on
        lit déjà le contenu (son en-tête est passé sous la ligne) n'est pas touchée. */
     function snap() {
-      var hd = $(".qhead", box); if (!hd || !hd.classList.contains("stuck")) return;
+      var hd = $(".qhead", box); if (!hd || !hd.classList.contains("stuck") || box._qanim) return;
       var line = hd.getBoundingClientRect().bottom + 10, qs = $$(".qz", box).filter(function (q) { return !q.classList.contains("hide"); });
       for (var i = 0; i < qs.length; i++) {
         var r = qs[i].getBoundingClientRect();
@@ -298,13 +298,21 @@
   Quiz.prototype.toggle = function (el) {
     var sl = this.box.closest(".slide"), hd = $(".qhead", this.box);
     if (el.classList.contains("open") || !sl || !hd) { accToggle(el); return; }
-    var prev = $$(".qz.open", this.box).filter(function (q) { return q !== el; })[0], shift = 0;
-    if (prev && prev.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) shift = $(".ab", prev).getBoundingClientRect().height;
-    $$(".qz", this.box).forEach(function (q) { if (q !== el) q.classList.remove("open"); });
+    /* Un seul mouvement, piloté image par image : pendant que la question précédente se referme (0,5 s) et que
+       celle-ci s'ouvre, on recale le défilement à chaque image pour que son haut suive une courbe douce jusqu'à
+       la ligne sous la barre. Les deux animations ne se contrarient plus : aucun à-coup. */
+    var box = this.box, line = sl.getBoundingClientRect().top + window.innerHeight * 0.095 + hd.offsetHeight + 10;
+    $$(".qz", box).forEach(function (q) { if (q !== el) q.classList.remove("open"); });
     el.classList.add("open");
-    var sr = sl.getBoundingClientRect(), line = window.innerHeight * 0.095 + hd.offsetHeight + 10;
-    var y = el.getBoundingClientRect().top - sr.top + sl.scrollTop - shift - line;
-    sl.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    var start = el.getBoundingClientRect().top, t0 = performance.now(), D = 560, run = (box._qanim || 0) + 1;
+    box._qanim = run; sl.style.overflowAnchor = "none"; /* l'ancrage auto de Chrome corrigerait en sens inverse */
+    function step(now) {
+      if (box._qanim !== run) return; /* un autre clic a pris la main */
+      var t = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - t, 3);
+      sl.scrollTop += el.getBoundingClientRect().top - (start + (line - start) * e);
+      if (t < 1) requestAnimationFrame(step); else { box._qanim = 0; sl.style.overflowAnchor = ""; }
+    }
+    requestAnimationFrame(step);
   };
   Quiz.prototype.mount = function (el, k) {
     var self = this, q = this.qs[k], abp = $(".abp", el);
