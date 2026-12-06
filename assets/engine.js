@@ -234,7 +234,7 @@
   }
   Quiz.prototype.render = function (shuffleQuestions) {
     var self = this, box = this.box, list = shuffleQuestions && this.o.shuffleQ ? shuffle(this.src) : this.src.slice();
-    this.qs = list; this.res = {};
+    this.qs = list; this.res = {}; box.style.paddingBottom = "";
     var tot = list.length;
     var html = '<div class="qhead"><div class="scorebar"><span class="scorepill" title="bonnes réponses / total"><span class="js-got">0</span> / ' + tot + '</span><div class="bar sbar"><i class="sok js-bar" style="--w:0%"></i><i class="sko js-barko" style="--w:0%"></i></div><span class="mini sbc"><b class="cok">✓ <span class="js-got2">0</span> juste<span class="js-pok">s</span></b><b class="cko">✗ <span class="js-ko">0</span> erreur<span class="js-pko">s</span></b><span><span class="js-left">' + tot + '</span> à faire</span>' + (this.o.best != null ? '<span class="js-best"></span>' : "") + "</span></div>";
     if (this.o.tools) html += '<div class="btnrow qtools"><button class="btn js-errs" type="button">' + ICO("search") + ' Revoir mes erreurs</button><button class="btn js-all" type="button">Tout afficher</button><button class="btn pri js-restart" type="button">↺ Recommencer (nouveau mélange)</button></div>';
@@ -268,6 +268,8 @@
       hd.classList.toggle("stuck", stuck); sl.classList.toggle("qstuck", stuck);
       /* la liste est coupée 10 px sous la barre (même écart que l'alignement de Quiz.toggle) :
          rien ne transparaît dans ses coins arrondis, et une marge vide reste toujours sous elle */
+      var pad = parseFloat(box.style.paddingBottom) || 0; /* espace ajouté par toggle : retiré quand il est hors écran */
+      if (pad && !box._qanim && b.bottom - pad > sl.getBoundingClientRect().bottom) box.style.paddingBottom = "";
       var g = $(".accg", box); if (!g) return;
       var cut = stuck ? Math.max(0, h.bottom + 10 - g.getBoundingClientRect().top) : 0;
       g.style.clipPath = cut ? "inset(" + cut + "px -40px -40px -40px)" : "";
@@ -309,7 +311,14 @@
     function step(now) {
       if (box._qanim !== run) return; /* un autre clic a pris la main */
       var t = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - t, 3);
-      sl.scrollTop += el.getBoundingClientRect().top - (start + (line - start) * e);
+      var delta = el.getBoundingClientRect().top - (start + (line - start) * e);
+      /* dernières questions : pas assez de contenu dessous pour monter jusqu'à la barre → on ajoute juste
+         l'espace vide nécessaire en bas du quiz (retiré par upd dès qu'il sort de l'écran) */
+      var room = sl.scrollHeight - sl.clientHeight - sl.scrollTop;
+      if (delta > room) box.style.paddingBottom = (parseFloat(box.style.paddingBottom) || 0) + Math.ceil(delta - room) + "px";
+      /* saut exact à chaque image (choisi par Gabriel face à la variante amortie « sl.scrollTop += delta; », qui avec
+         le scroll-behavior: smooth de .slide.active relance un petit défilement doux à chaque image) */
+      sl.scrollTo({ top: sl.scrollTop + delta, behavior: "instant" });
       if (t < 1) requestAnimationFrame(step); else { box._qanim = 0; sl.style.overflowAnchor = ""; }
     }
     requestAnimationFrame(step);
