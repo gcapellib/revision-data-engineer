@@ -254,6 +254,31 @@
       $(".js-all", box).addEventListener("click", function () { $$(".qz", box).forEach(function (q) { q.classList.remove("hide"); }); });
     }
     this.score();
+    this.watch();
+  };
+  /* La barre .qhead est une frontière : une fois collée en haut, la .slide coupe net tout ce qui passe au-dessus
+     (classe qstuck → masque à bord franc), et la question qu'on ouvre vient s'aligner juste sous elle. */
+  Quiz.prototype.watch = function () {
+    var box = this.box, sl = box.closest(".slide");
+    if (!sl || box.dataset.qw) return; box.dataset.qw = 1;
+    function upd() {
+      var hd = $(".qhead", box); if (!hd) return; /* relu à chaque fois : « Recommencer » recrée la barre */
+      var top = sl.getBoundingClientRect().top + window.innerHeight * 0.095, h = hd.getBoundingClientRect(), b = box.getBoundingClientRect();
+      var stuck = h.top <= top + 1 && b.bottom > h.bottom + 4;
+      hd.classList.toggle("stuck", stuck); sl.classList.toggle("qstuck", stuck);
+    }
+    sl.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
+  };
+  Quiz.prototype.toggle = function (el) {
+    var sl = this.box.closest(".slide"), hd = $(".qhead", this.box);
+    if (el.classList.contains("open") || !sl || !hd) { accToggle(el); return; }
+    var prev = $$(".qz.open", this.box).filter(function (q) { return q !== el; })[0], shift = 0;
+    if (prev && prev.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) shift = $(".ab", prev).getBoundingClientRect().height;
+    $$(".qz", this.box).forEach(function (q) { if (q !== el) q.classList.remove("open"); });
+    el.classList.add("open");
+    var sr = sl.getBoundingClientRect(), line = window.innerHeight * 0.095 + hd.offsetHeight + 10;
+    var y = el.getBoundingClientRect().top - sr.top + sl.scrollTop - shift - line;
+    sl.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
   };
   Quiz.prototype.mount = function (el, k) {
     var self = this, q = this.qs[k], abp = $(".abp", el);
@@ -268,7 +293,7 @@
     el.classList.remove("done", "ok", "ko");
     $(".qs", el).textContent = "";
     var head = $(".ah", el);
-    if (!head.dataset.w) { head.dataset.w = 1; head.addEventListener("click", function () { accToggle(el); }); }
+    if (!head.dataset.w) { head.dataset.w = 1; head.addEventListener("click", function () { self.toggle(el); }); }
     var btns = $$(".opt", el), valid = $(".js-valid", el);
     function finish(good) {
       el.classList.add("done", good ? "ok" : "ko");
